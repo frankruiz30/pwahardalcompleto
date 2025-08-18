@@ -14,6 +14,11 @@ import Dashboard from "./pages/Dashboard";
 import ClientProjects from "./pages/client/Projects";
 import ClientQuotes from "./pages/client/Quotes";
 import ClientFeedback from "./pages/client/Feedback";
+import AdminProjects from "./pages/admin/Projects";
+import AdminUsers from "./pages/admin/Users";
+import AdminServices from "./pages/admin/Services";
+import AdminQuotes from "./pages/admin/Quotes";
+import AdminReports from "./pages/admin/Reports";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -55,6 +60,41 @@ const App = () => (
                 <ProtectedRoute allowedRoles={['client']}>
                   <DashboardLayout>
                     <ClientFeedback />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/projects" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminProjects />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/users" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminUsers />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/services" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminServices />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/quotes" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminQuotes />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/reports" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminReports />
                   </DashboardLayout>
                 </ProtectedRoute>
               } />
