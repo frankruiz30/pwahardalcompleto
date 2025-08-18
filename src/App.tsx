@@ -11,6 +11,9 @@ import Index from "./pages/Index";
 import AuthPage from "./pages/AuthPage";
 import AdminLoginPage from "./pages/AdminLoginPage";
 import Dashboard from "./pages/Dashboard";
+import ClientProjects from "./pages/client/Projects";
+import ClientQuotes from "./pages/client/Quotes";
+import ClientFeedback from "./pages/client/Feedback";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +34,27 @@ const App = () => (
                 <ProtectedRoute>
                   <DashboardLayout>
                     <Dashboard />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/client/projects" element={
+                <ProtectedRoute allowedRoles={['client']}>
+                  <DashboardLayout>
+                    <ClientProjects />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/client/quotes" element={
+                <ProtectedRoute allowedRoles={['client']}>
+                  <DashboardLayout>
+                    <ClientQuotes />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/client/feedback" element={
+                <ProtectedRoute allowedRoles={['client']}>
+                  <DashboardLayout>
+                    <ClientFeedback />
                   </DashboardLayout>
                 </ProtectedRoute>
               } />
