@@ -21,6 +21,7 @@ import AdminUsers from "./pages/admin/Users";
 import AdminServices from "./pages/admin/Services";
 import AdminQuotes from "./pages/admin/Quotes";
 import AdminReports from "./pages/admin/Reports";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -111,6 +112,13 @@ const App = () => (
                 <ProtectedRoute allowedRoles={['admin']}>
                   <DashboardLayout>
                     <AdminReports />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/profile" element={
+                <ProtectedRoute>
+                  <DashboardLayout>
+                    <Profile />
                   </DashboardLayout>
                 </ProtectedRoute>
               } />
