@@ -27,7 +27,7 @@ import { Button } from "@/components/ui/button";
 
 const adminItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Empleados", url: "/admin/employees", icon: Users },
+  { title: "Empleados", url: "/admin/users", icon: Users },
   { title: "Proyectos", url: "/admin/projects", icon: FolderOpen },
   { title: "Tareas", url: "/admin/tasks", icon: CheckSquare },
   { title: "Servicios", url: "/admin/services", icon: Star },

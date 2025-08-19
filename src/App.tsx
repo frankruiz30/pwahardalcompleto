@@ -21,6 +21,8 @@ import AdminUsers from "./pages/admin/Users";
 import AdminServices from "./pages/admin/Services";
 import AdminQuotes from "./pages/admin/Quotes";
 import AdminReports from "./pages/admin/Reports";
+import AdminTasks from "./pages/admin/Tasks";
+import AdminFeedback from "./pages/admin/Feedback";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
@@ -112,6 +114,20 @@ const App = () => (
                 <ProtectedRoute allowedRoles={['admin']}>
                   <DashboardLayout>
                     <AdminReports />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/tasks" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminTasks />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/admin/feedback" element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <DashboardLayout>
+                    <AdminFeedback />
                   </DashboardLayout>
                 </ProtectedRoute>
               } />
