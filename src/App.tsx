@@ -14,6 +14,8 @@ import Dashboard from "./pages/Dashboard";
 import ClientProjects from "./pages/client/Projects";
 import ClientQuotes from "./pages/client/Quotes";
 import ClientFeedback from "./pages/client/Feedback";
+import EmployeeTasks from "./pages/employee/Tasks";
+import EmployeeProjects from "./pages/employee/Projects";
 import AdminProjects from "./pages/admin/Projects";
 import AdminUsers from "./pages/admin/Users";
 import AdminServices from "./pages/admin/Services";
@@ -60,6 +62,20 @@ const App = () => (
                 <ProtectedRoute allowedRoles={['client']}>
                   <DashboardLayout>
                     <ClientFeedback />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/employee/tasks" element={
+                <ProtectedRoute allowedRoles={['employee']}>
+                  <DashboardLayout>
+                    <EmployeeTasks />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/employee/projects" element={
+                <ProtectedRoute allowedRoles={['employee']}>
+                  <DashboardLayout>
+                    <EmployeeProjects />
                   </DashboardLayout>
                 </ProtectedRoute>
               } />
