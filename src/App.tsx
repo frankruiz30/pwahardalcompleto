@@ -24,6 +24,7 @@ import AdminReports from "./pages/admin/Reports";
 import AdminTasks from "./pages/admin/Tasks";
 import AdminFeedback from "./pages/admin/Feedback";
 import Profile from "./pages/Profile";
+import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -135,6 +136,13 @@ const App = () => (
                 <ProtectedRoute>
                   <DashboardLayout>
                     <Profile />
+                  </DashboardLayout>
+                </ProtectedRoute>
+              } />
+              <Route path="/chat" element={
+                <ProtectedRoute>
+                  <DashboardLayout>
+                    <Chat />
                   </DashboardLayout>
                 </ProtectedRoute>
               } />
