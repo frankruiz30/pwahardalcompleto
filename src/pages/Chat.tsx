@@ -23,9 +23,9 @@ export default function Chat() {
     await fetchMessages(conversationId);
   };
 
-  const handleSendMessage = async (content: string) => {
+  const handleSendMessage = async (content: string, messageType: 'text' | 'file' | 'image' = 'text', fileUrl?: string, fileName?: string) => {
     if (activeConversation) {
-      await sendMessage(activeConversation, content);
+      await sendMessage(activeConversation, content, messageType, fileUrl, fileName);
     }
   };
 
