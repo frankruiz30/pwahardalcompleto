@@ -14,7 +14,6 @@ import { es } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
 import { EmojiPicker } from './EmojiPicker';
-import { FileUpload } from './FileUpload';
 
 interface ChatWindowProps {
   conversation: Conversation | null;
