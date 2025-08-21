@@ -14,6 +14,7 @@ import { es } from 'date-fns/locale';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
 import { EmojiPicker } from './EmojiPicker';
+import { FileUpload } from './FileUpload';
 
 interface ChatWindowProps {
   conversation: Conversation | null;
@@ -227,6 +228,13 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
         <div className="space-y-2 w-full">
           {showEmojiPicker && (
             <EmojiPicker onEmojiSelect={handleEmojiSelect} />
+          )}
+          
+          {showFileUpload && (
+            <FileUpload 
+              onFileUpload={handleFileUpload} 
+              onClose={() => setShowFileUpload(false)} 
+            />
           )}
           
           <div className="flex gap-2 w-full">
