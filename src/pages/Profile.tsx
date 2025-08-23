@@ -5,9 +5,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, User, Mail, Phone, Save } from 'lucide-react';
+import { AvatarUpload } from '@/components/AvatarUpload';
 
 interface ProfileData {
   first_name: string;
@@ -46,6 +46,13 @@ export default function Profile() {
     setProfileData(prev => ({
       ...prev,
       [field]: value
+    }));
+  };
+
+  const handleAvatarChange = (url: string) => {
+    setProfileData(prev => ({
+      ...prev,
+      avatar_url: url
     }));
   };
 
@@ -123,24 +130,13 @@ export default function Profile() {
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Avatar Section */}
-            <div className="flex items-center gap-6">
-              <Avatar className="h-20 w-20">
-                <AvatarImage src={profileData.avatar_url} />
-                <AvatarFallback className="text-lg">
-                  {getInitials(profileData.first_name, profileData.last_name)}
-                </AvatarFallback>
-              </Avatar>
-              <div>
-                <h3 className="font-semibold">
-                  {profileData.first_name} {profileData.last_name}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {getRoleLabel(profile.role)}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {profileData.email}
-                </p>
-              </div>
+            <div className="mb-6">
+              <Label className="text-sm font-medium mb-3 block">Foto de Perfil</Label>
+              <AvatarUpload
+                currentAvatarUrl={profileData.avatar_url}
+                onAvatarChange={handleAvatarChange}
+                initials={getInitials(profileData.first_name, profileData.last_name)}
+              />
             </div>
 
             {/* Form Fields */}
@@ -206,15 +202,6 @@ export default function Profile() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="avatarUrl">URL de Avatar</Label>
-              <Input
-                id="avatarUrl"
-                value={profileData.avatar_url}
-                onChange={(e) => handleInputChange('avatar_url', e.target.value)}
-                placeholder="https://ejemplo.com/avatar.jpg"
-              />
-            </div>
 
             <Button 
               onClick={handleSave} 
