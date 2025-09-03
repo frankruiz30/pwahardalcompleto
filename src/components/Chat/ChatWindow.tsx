@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Send, Paperclip, Smile, Image, FileText, Download, Check, CheckCheck } from 'lucide-react';
@@ -115,6 +115,9 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
       <CardHeader className="border-b">
         <CardTitle className="flex items-center gap-3">
           <Avatar>
+            {otherParticipants?.[0]?.user?.avatar_url && (
+              <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
+            )}
             <AvatarFallback>
               {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
             </AvatarFallback>
@@ -151,6 +154,9 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                 >
                   {!isOwn && (
                     <Avatar className="w-8 h-8">
+                      {message.sender?.avatar_url && (
+                        <AvatarImage src={message.sender.avatar_url} alt="Avatar" />
+                      )}
                       <AvatarFallback className="text-xs">
                         {message.sender?.first_name?.[0] || 'U'}
                       </AvatarFallback>
@@ -212,6 +218,9 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
 
                   {isOwn && (
                     <Avatar className="w-8 h-8">
+                      {profile?.avatar_url && (
+                        <AvatarImage src={profile.avatar_url} alt="Avatar" />
+                      )}
                       <AvatarFallback className="text-xs">
                         {profile?.first_name?.[0] || 'T'}
                       </AvatarFallback>

@@ -17,6 +17,7 @@ export interface Message {
     first_name?: string;
     last_name?: string;
     role: string;
+    avatar_url?: string;
   };
 }
 
@@ -33,6 +34,7 @@ export interface Conversation {
     user?: {
       first_name?: string;
       last_name?: string;
+      avatar_url?: string;
     };
   }>;
   last_message?: Message;
@@ -75,7 +77,8 @@ export function useChat() {
           *,
           profiles (
             first_name,
-            last_name
+            last_name,
+            avatar_url
           )
         `)
         .in('conversation_id', conversationIds);
@@ -124,7 +127,7 @@ export function useChat() {
       const senderIds = [...new Set(messagesData?.map(msg => msg.sender_id))];
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('id, first_name, last_name, role')
+        .select('id, first_name, last_name, role, avatar_url')
         .in('id', senderIds);
 
       const profilesMap = profiles?.reduce((acc, profile) => {
@@ -264,7 +267,7 @@ export function useChat() {
           // Fetch sender info
           const { data: senderProfile } = await supabase
             .from('profiles')
-            .select('id, first_name, last_name, role')
+            .select('id, first_name, last_name, role, avatar_url')
             .eq('id', newMessage.sender_id)
             .single();
 
