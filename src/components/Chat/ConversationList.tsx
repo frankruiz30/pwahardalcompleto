@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
@@ -64,6 +64,9 @@ export function ConversationList({
                   >
                     <div className="flex items-start gap-3">
                       <Avatar className="w-10 h-10">
+                        {otherParticipants?.[0]?.user?.avatar_url && (
+                          <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
+                        )}
                         <AvatarFallback>
                           {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
                         </AvatarFallback>
