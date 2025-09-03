@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Link } from 'react-router-dom';
 import { 
@@ -13,7 +14,8 @@ import {
   Star,
   Users,
   Trophy,
-  Shield
+  Shield,
+  Quote
 } from 'lucide-react';
 
 const services = [
@@ -22,36 +24,64 @@ const services = [
     title: "Desarrollo Web",
     description: "Sitios web modernos, responsivos y optimizados para SEO",
     features: ["React & Next.js", "PWA", "E-commerce", "CMS"],
-    color: "bg-gradient-to-br from-blue-500 to-purple-600"
+    color: "from-vibrant-blue to-vibrant-purple",
+    shadow: "shadow-vibrant-blue"
   },
   {
     icon: Smartphone,
     title: "Aplicaciones Móviles",
     description: "Apps nativas e híbridas para iOS y Android",
     features: ["React Native", "Flutter", "Ionic", "Firebase"],
-    color: "bg-gradient-to-br from-green-500 to-blue-500"
+    color: "from-vibrant-green to-vibrant-cyan",
+    shadow: "shadow-vibrant-green"
   },
   {
     icon: Box,
     title: "Simulación 3D",
     description: "Modelado y simulaciones avanzadas en 3D",
     features: ["Unity", "Blender", "WebGL", "AR/VR"],
-    color: "bg-gradient-to-br from-purple-500 to-pink-500"
+    color: "from-vibrant-purple to-vibrant-pink",
+    shadow: "shadow-vibrant-purple"
   },
   {
     icon: Palette,
     title: "Diseño 3D",
     description: "Diseño y renderizado profesional de modelos 3D",
     features: ["3ds Max", "Maya", "Cinema 4D", "Rendering"],
-    color: "bg-gradient-to-br from-orange-500 to-red-500"
+    color: "from-vibrant-orange to-accent",
+    shadow: "shadow-vibrant-orange"
   }
 ];
 
 const stats = [
-  { icon: Users, value: "100+", label: "Clientes Satisfechos" },
-  { icon: Trophy, value: "200+", label: "Proyectos Completados" },
-  { icon: Star, value: "5.0", label: "Calificación Promedio" },
-  { icon: Shield, value: "24/7", label: "Soporte Técnico" }
+  { icon: Users, value: "500+", label: "Clientes Satisfechos" },
+  { icon: Trophy, value: "98%", label: "Satisfacción" },
+  { icon: Star, value: "24/7", label: "Soporte" },
+  { icon: Shield, value: "4.9★", label: "Calificación" }
+];
+
+const testimonials = [
+  {
+    name: "María Pérez",
+    role: "Profesora",
+    avatar: "/placeholder.svg",
+    rating: 5,
+    text: "Gracias a este nuevo robot de cocina ahorro un montón de tiempo a la hora de hacer cremas y purés. Además me permite cocinar al mismo tiempo otros platos al vapor. Las legumbres quedan estupendas y en verano hago unos helados de poder de fruta geniales. Además se limpia de forma fácil y no consume mucha luz."
+  },
+  {
+    name: "Carlos Rodriguez",
+    role: "Empresario",
+    avatar: "/placeholder.svg",
+    rating: 5,
+    text: "La plataforma web que desarrollaron para nuestra empresa superó todas nuestras expectativas. El diseño es moderno, funcional y realmente ayudó a aumentar nuestras ventas online."
+  },
+  {
+    name: "Ana García",
+    role: "Diseñadora",
+    avatar: "/placeholder.svg",
+    rating: 5,
+    text: "El equipo de HARDAL transformó nuestra idea en una aplicación móvil increíble. La experiencia de usuario es excepcional y el rendimiento es impecable."
+  }
 ];
 
 export default function LandingPage() {
@@ -70,24 +100,24 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-vibrant-blue to-vibrant-purple flex items-center justify-center animate-pulse-glow">
               <span className="text-white font-bold text-lg">H</span>
             </div>
-            <span className="text-2xl font-bold">HARDAL</span>
+            <span className="text-2xl font-bold bg-gradient-to-r from-vibrant-blue to-vibrant-purple bg-clip-text text-transparent">HARDAL</span>
           </div>
           
           <nav className="hidden md:flex items-center space-x-6">
-            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Servicios</a>
-            <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">Nosotros</a>
-            <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contacto</a>
+            <a href="#services" className="text-sm font-medium hover:text-vibrant-blue transition-all duration-300 hover:scale-105">Servicios</a>
+            <a href="#testimonials" className="text-sm font-medium hover:text-vibrant-purple transition-all duration-300 hover:scale-105">Testimonios</a>
+            <a href="#contact" className="text-sm font-medium hover:text-vibrant-orange transition-all duration-300 hover:scale-105">Contacto</a>
           </nav>
 
           <div className="flex items-center space-x-2">
             <ThemeToggle />
-            <Button asChild variant="ghost">
+            <Button asChild variant="ghost" className="hover:bg-vibrant-blue/10">
               <Link to="/auth">Iniciar Sesión</Link>
             </Button>
-            <Button asChild>
+            <Button asChild className="bg-gradient-to-r from-vibrant-blue to-vibrant-purple hover:from-vibrant-purple hover:to-vibrant-pink transition-all duration-300 animate-gradient-shift" style={{backgroundSize: '200% 200%'}}>
               <Link to="/auth">Comenzar</Link>
             </Button>
           </div>
@@ -96,30 +126,31 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-vibrant-blue/20 via-vibrant-purple/20 to-vibrant-orange/20 animate-gradient-shift" style={{backgroundSize: '400% 400%'}} />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--vibrant-blue)/0.3),transparent_50%)] animate-pulse" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,hsl(var(--vibrant-purple)/0.3),transparent_50%)] animate-pulse" style={{animationDelay: '1s'}} />
         <div className="container relative">
           <div className="max-w-4xl mx-auto text-center animate-fade-in">
-            <Badge variant="secondary" className="mb-4 animate-bounce-gentle">
-              🚀 Innovación Tecnológica
+            <Badge variant="secondary" className="mb-4 animate-bounce-gentle bg-gradient-to-r from-vibrant-green to-vibrant-cyan text-white border-none">
+              🚀 Soluciones Digitales de Calidad
             </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              Transformamos Ideas en
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-vibrant-blue via-vibrant-purple to-vibrant-orange bg-clip-text text-transparent animate-gradient-shift" style={{backgroundSize: '300% 300%'}}>
+              Bienvenido a
               <br />
-              Realidad Digital
+              HARDAL S.A.
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Especialistas en desarrollo web, aplicaciones móviles, simulación y diseño 3D. 
-              Creamos soluciones tecnológicas que impulsan tu negocio.
+              La solución digital para optimizar tus proyectos. Accede a nuestros servicios de alta calidad y disfruta de una experiencia personalizada.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="animate-scale-in">
+              <Button size="lg" asChild className="animate-float bg-gradient-to-r from-vibrant-blue to-vibrant-purple hover:from-vibrant-purple hover:to-vibrant-pink">
                 <Link to="/auth">
-                  Comenzar Proyecto
+                  Explorar Servicios
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline">
-                Ver Portfolio
+              <Button size="lg" variant="outline" className="border-vibrant-blue text-vibrant-blue hover:bg-vibrant-blue hover:text-white transition-all duration-300">
+                Ver Demo
               </Button>
             </div>
           </div>
@@ -127,12 +158,17 @@ export default function LandingPage() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 bg-muted/30">
+      <section id="services" className="py-20 bg-gradient-to-br from-muted/30 to-background">
         <div className="container">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Nuestros Servicios</h2>
+          <div className="text-center mb-16 animate-fade-in">
+            <Badge className="mb-4 bg-gradient-to-r from-vibrant-green to-vibrant-cyan text-white border-none">
+              ⭐ Servicios Profesionales
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-vibrant-purple to-vibrant-pink bg-clip-text text-transparent">
+              Nuestros servicios más <span className="text-vibrant-pink">populares</span>
+            </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Ofrecemos soluciones completas para llevar tu negocio al siguiente nivel
+              Descubre lo que otros clientes están contratando y por qué los recomiendan. Calidad garantizada y resultados excepcionales con tecnología de última generación.
             </p>
           </div>
 
@@ -140,26 +176,35 @@ export default function LandingPage() {
             {services.map((service, index) => (
               <Card 
                 key={index} 
-                className={`group hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in ${
-                  currentService === index ? 'ring-2 ring-primary scale-105' : ''
+                className={`group hover:shadow-2xl transition-all duration-500 cursor-pointer animate-fade-in hover:scale-105 relative overflow-hidden ${
+                  currentService === index ? 'ring-2 ring-vibrant-blue scale-105' : ''
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
                 onMouseEnter={() => setCurrentService(index)}
               >
-                <CardHeader>
-                  <div className={`w-12 h-12 rounded-lg ${service.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
+                <CardHeader className="relative">
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 animate-float`} style={{animationDelay: `${index * 0.5}s`}}>
                     <service.icon className="h-6 w-6 text-white" />
                   </div>
-                  <CardTitle className="text-xl">{service.title}</CardTitle>
-                  <CardDescription>{service.description}</CardDescription>
+                  <CardTitle className="text-xl group-hover:text-vibrant-blue transition-colors">{service.title}</CardTitle>
+                  <CardDescription className="group-hover:text-foreground transition-colors">{service.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
+                <CardContent className="relative">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {service.features.map((feature, idx) => (
-                      <Badge key={idx} variant="secondary" className="text-xs">
+                      <Badge key={idx} variant="secondary" className="text-xs hover:bg-vibrant-blue hover:text-white transition-colors">
                         {feature}
                       </Badge>
                     ))}
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-3 w-3 fill-vibrant-orange text-vibrant-orange" />
+                      ))}
+                    </div>
+                    <span>En stock</span>
                   </div>
                 </CardContent>
               </Card>
@@ -169,35 +214,85 @@ export default function LandingPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20">
+      <section className="py-20 bg-gradient-to-r from-vibrant-blue via-vibrant-purple to-vibrant-pink">
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="text-center animate-scale-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
-                  <stat.icon className="h-8 w-8 text-primary" />
+              <div key={index} className="text-center animate-scale-in text-white" style={{ animationDelay: `${index * 0.1}s` }}>
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center animate-bounce-gentle">
+                  <stat.icon className="h-8 w-8 text-white" />
                 </div>
-                <div className="text-3xl font-bold mb-2">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
+                <div className="text-3xl font-bold mb-2 animate-pulse-glow">{stat.value}</div>
+                <div className="text-sm opacity-90">{stat.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-20 bg-gradient-to-br from-background to-muted/30">
+        <div className="container">
+          <div className="text-center mb-16 animate-fade-in">
+            <Badge className="mb-4 bg-gradient-to-r from-vibrant-pink to-vibrant-purple text-white border-none">
+              💬 Testimonios
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-vibrant-orange to-vibrant-pink bg-clip-text text-transparent">
+              Lo que dicen nuestros clientes
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Experiencias reales de clientes satisfechos que han confiado en nuestros servicios
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="relative overflow-hidden hover:shadow-2xl transition-all duration-500 animate-fade-in group" style={{ animationDelay: `${index * 0.2}s` }}>
+                <div className="absolute inset-0 bg-gradient-to-br from-vibrant-pink/10 to-vibrant-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <CardHeader className="relative">
+                  <div className="flex items-center gap-4 mb-4">
+                    <Avatar className="ring-2 ring-vibrant-blue/20 hover:ring-vibrant-blue transition-all duration-300">
+                      <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
+                      <AvatarFallback className="bg-gradient-to-br from-vibrant-blue to-vibrant-purple text-white">
+                        {testimonial.name.split(' ').map(n => n[0]).join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <div className="font-semibold text-lg">{testimonial.name}</div>
+                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                      <div className="flex mt-1">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-vibrant-orange text-vibrant-orange" />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <Quote className="absolute top-4 right-4 h-8 w-8 text-vibrant-purple/20" />
+                </CardHeader>
+                <CardContent className="relative">
+                  <p className="text-muted-foreground leading-relaxed">{testimonial.text}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-primary via-secondary to-accent">
-        <div className="container text-center">
+      <section className="py-20 bg-gradient-to-br from-vibrant-blue via-vibrant-purple to-vibrant-orange relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(255,255,255,0.1),transparent_50%)] animate-pulse" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.1),transparent_50%)] animate-pulse" style={{animationDelay: '1s'}} />
+        <div className="container text-center relative">
           <div className="max-w-3xl mx-auto text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              ¿Listo para comenzar tu proyecto?
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 animate-bounce-gentle">
+              Contáctanos
             </h2>
             <p className="text-xl mb-8 opacity-90">
-              Únete a más de 100 empresas que han confiado en nosotros para transformar sus ideas en soluciones digitales exitosas.
+              Estamos aquí para ayudarte a hacer realidad tus proyectos. Envíanos un mensaje y te responderemos lo antes posible con una propuesta personalizada.
             </p>
-            <Button size="lg" variant="secondary" asChild className="animate-bounce-gentle">
+            <Button size="lg" variant="secondary" asChild className="animate-pulse-glow bg-white text-vibrant-blue hover:bg-white/90 hover:scale-105 transition-all duration-300">
               <Link to="/auth">
-                Comenzar Ahora
+                Enviar mensaje
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>

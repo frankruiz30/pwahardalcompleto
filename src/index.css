@@ -39,12 +39,30 @@ All colors MUST be HSL.
 
     --radius: 0.5rem;
     
-    /* HARDAL Design System */
+    /* HARDAL Design System - Colorful & Vibrant */
+    --vibrant-blue: 234 89% 74%;
+    --vibrant-purple: 280 89% 74%;
+    --vibrant-green: 142 89% 74%;
+    --vibrant-orange: 24 89% 74%;
+    --vibrant-pink: 330 89% 74%;
+    --vibrant-cyan: 184 89% 74%;
+    
+    /* Enhanced Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
     --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(280 89% 84%));
     --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(15 89% 84%));
+    --gradient-hero: linear-gradient(135deg, hsl(234 89% 74%), hsl(280 89% 74%), hsl(15 89% 74%));
+    --gradient-services: linear-gradient(135deg, hsl(142 89% 74%), hsl(184 89% 74%));
+    --gradient-testimonials: linear-gradient(135deg, hsl(330 89% 74%), hsl(280 89% 74%));
+    
+    /* Enhanced Shadows */
     --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
     --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-colorful: 0 25px 50px -12px hsl(var(--primary) / 0.25), 0 0 30px hsl(var(--secondary) / 0.15);
+    --shadow-vibrant-blue: 0 10px 40px -10px hsl(234 89% 74% / 0.4);
+    --shadow-vibrant-purple: 0 10px 40px -10px hsl(280 89% 74% / 0.4);
+    --shadow-vibrant-green: 0 10px 40px -10px hsl(142 89% 74% / 0.4);
+    --shadow-vibrant-orange: 0 10px 40px -10px hsl(24 89% 74% / 0.4);
 
     --sidebar-background: 0 0% 98%;
 
