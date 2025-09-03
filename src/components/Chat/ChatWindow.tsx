@@ -114,7 +114,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
     <Card className="flex-1 flex flex-col h-[600px]">
       <CardHeader className="border-b">
         <CardTitle className="flex items-center gap-3">
-          <Avatar>
+          <Avatar className="w-10 h-10">
             {otherParticipants?.[0]?.user?.avatar_url && (
               <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
             )}
