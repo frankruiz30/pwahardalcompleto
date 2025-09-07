@@ -111,121 +111,117 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
   const otherParticipants = conversation.participants?.filter(p => p.user_id !== profile?.id);
 
   return (
-    <Card className="flex-1 flex flex-col h-[600px]">
-      <CardHeader className="border-b">
+    <Card className="flex-1 flex flex-col h-[600px] border-0 shadow-sm">
+      {/* Header estilo WhatsApp */}
+      <CardHeader className="border-b bg-gray-50 py-3">
         <CardTitle className="flex items-center gap-3">
           <Avatar className="w-10 h-10">
             {otherParticipants?.[0]?.user?.avatar_url && (
               <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
             )}
-            <AvatarFallback>
+            <AvatarFallback className="bg-gray-300 text-gray-700">
               {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
             </AvatarFallback>
           </Avatar>
-          <div>
-            <h3 className="font-semibold">
+          <div className="flex-1">
+            <h3 className="font-semibold text-gray-900">
               {conversation.title || 
                 otherParticipants?.map(p => 
                   `${p.user?.first_name || ''} ${p.user?.last_name || ''}`.trim()
                 ).join(', ') || 'Conversación'}
             </h3>
-            <div className="flex gap-2">
-              {otherParticipants?.map(p => (
-                <Badge key={p.id} variant="secondary" className="text-xs">
-                  {p.role === 'admin' && 'Administrador'}
-                  {p.role === 'client' && 'Cliente'}
-                  {p.role === 'employee' && 'Empleado'}
-                </Badge>
-              ))}
-            </div>
+            <p className="text-xs text-gray-500">en línea</p>
           </div>
         </CardTitle>
       </CardHeader>
 
-      <CardContent className="flex-1 p-0">
+      {/* Área de mensajes con fondo tipo WhatsApp */}
+      <CardContent className="flex-1 p-0 bg-gray-50" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f3f4f6' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='m0 40l40-40h-40v40zm40 0v-40h-40l40 40z'/%3E%3C/g%3E%3C/svg%3E")`
+      }}>
         <ScrollArea className="h-full p-4" ref={scrollAreaRef}>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {messages.map((message) => {
               const isOwn = message.sender_id === profile?.id;
               return (
                 <div
                   key={message.id}
-                  className={`flex gap-3 ${isOwn ? 'justify-end' : 'justify-start'}`}
+                  className={`flex ${isOwn ? 'justify-end' : 'justify-start'}`}
                 >
+                  {/* Avatar solo para mensajes recibidos */}
                   {!isOwn && (
-                    <Avatar className="w-8 h-8">
+                    <Avatar className="w-8 h-8 mr-2 mt-1">
                       {message.sender?.avatar_url && (
                         <AvatarImage src={message.sender.avatar_url} alt="Avatar" />
                       )}
-                      <AvatarFallback className="text-xs">
+                      <AvatarFallback className="text-xs bg-gray-300 text-gray-700">
                         {message.sender?.first_name?.[0] || 'U'}
                       </AvatarFallback>
                     </Avatar>
                   )}
                   
-                   <div className={`max-w-[70%] ${isOwn ? 'order-first' : ''}`}>
-                     <div
-                       className={`rounded-lg px-3 py-2 ${
-                         isOwn
-                           ? 'bg-primary text-primary-foreground ml-auto'
-                           : 'bg-muted'
-                       }`}
-                     >
-                       {message.message_type === 'image' && message.file_url && (
-                         <div className="mb-2">
-                           <img 
-                             src={message.file_url} 
-                             alt={message.file_name || 'Imagen'}
-                             className="max-w-full h-auto rounded"
-                             style={{ maxHeight: '200px' }}
-                           />
-                         </div>
-                       )}
-                       {message.message_type === 'file' && message.file_url && (
-                         <div className="flex items-center gap-2 mb-2 p-2 bg-background/10 rounded">
-                           <FileText className="h-4 w-4" />
-                           <span className="text-sm">{message.file_name}</span>
-                           <Button 
-                             size="sm" 
-                             variant="ghost" 
-                             onClick={() => window.open(message.file_url, '_blank')}
-                           >
-                             <Download className="h-3 w-3" />
-                           </Button>
-                         </div>
-                       )}
-                       <p className="text-sm">{message.content}</p>
-                     </div>
-                     <div className={`flex items-center gap-2 mt-1 text-xs text-muted-foreground ${isOwn ? 'justify-end' : 'justify-start'}`}>
-                       {!isOwn && (
-                         <span className="font-medium">
-                           {message.sender?.first_name} {message.sender?.last_name}
-                         </span>
-                       )}
-                       <span>
-                         {formatDistanceToNow(new Date(message.created_at), {
-                           addSuffix: true,
-                           locale: es
-                         })}
-                       </span>
-                       {isOwn && (
-                         <div className="flex items-center">
-                           <Check className="h-3 w-3 text-muted-foreground" />
-                         </div>
-                       )}
-                     </div>
-                  </div>
+                  {/* Burbuja de mensaje */}
+                  <div className={`max-w-[70%] ${isOwn ? '' : 'ml-0'}`}>
+                    <div
+                      className={`relative px-3 py-2 rounded-lg shadow-sm ${
+                        isOwn
+                          ? 'bg-green-500 text-white rounded-br-sm'
+                          : 'bg-white text-gray-900 rounded-bl-sm border'
+                      }`}
+                    >
+                      {/* Flecha de la burbuja */}
+                      <div className={`absolute top-0 ${isOwn ? '-right-2' : '-left-2'}`}>
+                        <div className={`w-0 h-0 ${
+                          isOwn 
+                            ? 'border-l-[12px] border-l-green-500 border-t-[12px] border-t-transparent' 
+                            : 'border-r-[12px] border-r-white border-t-[12px] border-t-transparent'
+                        }`}></div>
+                      </div>
 
-                  {isOwn && (
-                    <Avatar className="w-8 h-8">
-                      {profile?.avatar_url && (
-                        <AvatarImage src={profile.avatar_url} alt="Avatar" />
+                      {/* Contenido del mensaje */}
+                      {message.message_type === 'image' && message.file_url && (
+                        <div className="mb-2">
+                          <img 
+                            src={message.file_url} 
+                            alt={message.file_name || 'Imagen'}
+                            className="max-w-full h-auto rounded"
+                            style={{ maxHeight: '200px' }}
+                          />
+                        </div>
                       )}
-                      <AvatarFallback className="text-xs">
-                        {profile?.first_name?.[0] || 'T'}
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
+                      {message.message_type === 'file' && message.file_url && (
+                        <div className="flex items-center gap-2 mb-2 p-2 bg-black/10 rounded">
+                          <FileText className="h-4 w-4" />
+                          <span className="text-sm">{message.file_name}</span>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            onClick={() => window.open(message.file_url, '_blank')}
+                          >
+                            <Download className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      )}
+                      <p className="text-sm leading-relaxed">{message.content}</p>
+
+                      {/* Hora y estado */}
+                      <div className={`flex items-center justify-end gap-1 mt-1 ${
+                        isOwn ? 'text-green-100' : 'text-gray-500'
+                      }`}>
+                        <span className="text-xs">
+                          {new Date(message.created_at).toLocaleTimeString('es-ES', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                          })}
+                        </span>
+                        {isOwn && (
+                          <div className="flex">
+                            <CheckCheck className="h-3 w-3 text-blue-300" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })}
@@ -233,7 +229,8 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
         </ScrollArea>
       </CardContent>
 
-      <CardFooter className="border-t">
+      {/* Barra de escritura estilo WhatsApp */}
+      <CardFooter className="border-t bg-gray-50 p-3">
         <div className="space-y-2 w-full">
           {showEmojiPicker && (
             <EmojiPicker onEmojiSelect={handleEmojiSelect} />
@@ -246,7 +243,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
             />
           )}
           
-          <div className="flex gap-2 w-full">
+          <div className="flex items-center gap-2 w-full">
             <input
               type="file"
               ref={fileInputRef}
@@ -259,40 +256,43 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
             />
             
             <Button 
-              variant="outline" 
+              variant="ghost" 
               size="icon" 
-              className="shrink-0"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <Paperclip className="h-4 w-4" />
-            </Button>
-            
-            <Button 
-              variant="outline" 
-              size="icon" 
-              className="shrink-0"
+              className="shrink-0 text-gray-600 hover:bg-gray-200 rounded-full"
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
             >
-              <Smile className="h-4 w-4" />
+              <Smile className="h-5 w-5" />
             </Button>
-            
-            <Textarea
-              placeholder="Escribe tu mensaje..."
-              value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
-              onKeyPress={handleKeyPress}
-              disabled={loading}
-              className="flex-1 min-h-[40px] max-h-[120px] resize-none"
-              rows={1}
-            />
             
             <Button 
-              onClick={handleSendMessage} 
-              disabled={!newMessage.trim() || loading}
-              size="icon"
+              variant="ghost" 
+              size="icon" 
+              className="shrink-0 text-gray-600 hover:bg-gray-200 rounded-full"
+              onClick={() => fileInputRef.current?.click()}
             >
-              <Send className="h-4 w-4" />
+              <Paperclip className="h-5 w-5" />
             </Button>
+            
+            <div className="flex-1 relative">
+              <Textarea
+                placeholder="Escribe un mensaje"
+                value={newMessage}
+                onChange={(e) => setNewMessage(e.target.value)}
+                onKeyPress={handleKeyPress}
+                disabled={loading}
+                className="min-h-[40px] max-h-[120px] resize-none rounded-full border-gray-300 px-4 py-2 pr-12 focus:border-green-500 focus:ring-green-500"
+                rows={1}
+              />
+              
+              <Button 
+                onClick={handleSendMessage} 
+                disabled={!newMessage.trim() || loading}
+                size="icon"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-green-500 hover:bg-green-600 text-white"
+              >
+                <Send className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </div>
       </CardFooter>

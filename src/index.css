@@ -63,6 +63,16 @@ All colors MUST be HSL.
     --shadow-vibrant-purple: 0 10px 40px -10px hsl(280 89% 74% / 0.4);
     --shadow-vibrant-green: 0 10px 40px -10px hsl(142 89% 74% / 0.4);
     --shadow-vibrant-orange: 0 10px 40px -10px hsl(24 89% 74% / 0.4);
+    
+    /* WhatsApp Colors */
+    --whatsapp-green: 142 69% 58%;
+    --whatsapp-green-dark: 142 69% 48%;
+    --whatsapp-light-green: 142 50% 94%;
+    --whatsapp-gray: 210 11% 96%;
+    --whatsapp-dark-gray: 210 11% 88%;
+    --whatsapp-bubble-own: 142 69% 58%;
+    --whatsapp-bubble-other: 0 0% 100%;
+    --whatsapp-bg-pattern: 220 13% 98%;
 
     --sidebar-background: 0 0% 98%;
 

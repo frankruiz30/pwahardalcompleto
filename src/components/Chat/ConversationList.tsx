@@ -26,19 +26,19 @@ export function ConversationList({
   const { profile } = useAuth();
 
   return (
-    <Card className="w-80 h-[600px] flex flex-col">
-      <CardHeader className="border-b">
+    <Card className="w-80 h-[600px] flex flex-col bg-white border-0 shadow-sm">
+      <CardHeader className="border-b bg-gray-50 py-4">
         <div className="flex items-center justify-between">
-          <CardTitle>Conversaciones</CardTitle>
-          <Button onClick={onNewConversation} size="icon" variant="outline">
-            <Plus className="h-4 w-4" />
+          <CardTitle className="text-lg font-semibold text-gray-800">Chats</CardTitle>
+          <Button onClick={onNewConversation} size="icon" variant="ghost" className="text-gray-600 hover:bg-gray-200">
+            <Plus className="h-5 w-5" />
           </Button>
         </div>
       </CardHeader>
 
-      <CardContent className="flex-1 p-0">
+      <CardContent className="flex-1 p-0 bg-white">
         <ScrollArea className="h-full">
-          <div className="p-4 space-y-2">
+          <div className="divide-y divide-gray-100">
             {conversations.length === 0 ? (
               <div className="text-center text-muted-foreground py-8">
                 <p className="text-sm">No hay conversaciones</p>
@@ -55,58 +55,54 @@ export function ConversationList({
                     key={conversation.id}
                     onClick={() => onSelectConversation(conversation.id)}
                     className={`
-                      p-3 rounded-lg cursor-pointer transition-colors
+                      px-4 py-3 cursor-pointer transition-colors hover:bg-gray-50
                       ${activeConversation === conversation.id 
-                        ? 'bg-primary/10 border border-primary/20' 
-                        : 'hover:bg-muted/50'
+                        ? 'bg-gray-100' 
+                        : ''
                       }
                     `}
                   >
-                    <div className="flex items-start gap-3">
-                      <Avatar className="w-10 h-10">
-                        {otherParticipants?.[0]?.user?.avatar_url && (
-                          <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
-                        )}
-                        <AvatarFallback>
-                          {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
-                        </AvatarFallback>
-                      </Avatar>
-                      
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between mb-1">
-                          <h4 className="font-medium text-sm truncate">
-                            {conversation.title || 
-                              otherParticipants?.map(p => 
-                                `${p.user?.first_name || ''} ${p.user?.last_name || ''}`.trim()
-                              ).join(', ') || 'Conversación'}
-                          </h4>
-                          {conversation.last_message_at && (
-                            <span className="text-xs text-muted-foreground">
-                              {formatDistanceToNow(new Date(conversation.last_message_at), {
-                                addSuffix: false,
-                                locale: es
-                              })}
-                            </span>
-                          )}
-                        </div>
-                        
-                        <div className="flex flex-wrap gap-1 mb-2">
-                          {otherParticipants?.map(p => (
-                            <Badge key={p.id} variant="outline" className="text-xs">
-                              {p.role === 'admin' && 'Admin'}
-                              {p.role === 'client' && 'Cliente'}
-                              {p.role === 'employee' && 'Empleado'}
-                            </Badge>
-                          ))}
-                        </div>
-                        
-                        {conversation.last_message && (
-                          <p className="text-xs text-muted-foreground truncate">
-                            {conversation.last_message.content}
-                          </p>
-                        )}
-                      </div>
-                    </div>
+                     <div className="flex items-center gap-3">
+                       <div className="relative">
+                         <Avatar className="w-12 h-12">
+                           {otherParticipants?.[0]?.user?.avatar_url && (
+                             <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
+                           )}
+                           <AvatarFallback className="bg-gray-300 text-gray-700 font-medium">
+                             {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
+                           </AvatarFallback>
+                         </Avatar>
+                         {/* Indicador de mensajes no leídos */}
+                         <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                           <span className="text-white text-xs font-bold">2</span>
+                         </div>
+                       </div>
+                       
+                       <div className="flex-1 min-w-0">
+                         <div className="flex items-center justify-between mb-1">
+                           <h4 className="font-semibold text-gray-900 truncate">
+                             {conversation.title || 
+                               otherParticipants?.map(p => 
+                                 `${p.user?.first_name || ''} ${p.user?.last_name || ''}`.trim()
+                               ).join(', ') || 'Conversación'}
+                           </h4>
+                           {conversation.last_message_at && (
+                             <span className="text-xs text-gray-500 ml-2 whitespace-nowrap">
+                               {new Date(conversation.last_message_at).toLocaleTimeString('es-ES', {
+                                 hour: '2-digit',
+                                 minute: '2-digit'
+                               })}
+                             </span>
+                           )}
+                         </div>
+                         
+                         {conversation.last_message && (
+                           <p className="text-sm text-gray-600 truncate">
+                             {conversation.last_message.content}
+                           </p>
+                         )}
+                       </div>
+                     </div>
                   </div>
                 );
               })
