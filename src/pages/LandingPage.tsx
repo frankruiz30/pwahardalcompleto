@@ -60,32 +60,19 @@ const stats = [
   { icon: Shield, value: "4.9★", label: "Calificación" }
 ];
 
-const testimonials = [
-  {
-    name: "María Pérez",
-    role: "Profesora",
-    avatar: "/placeholder.svg",
-    rating: 5,
-    text: "Gracias a este nuevo robot de cocina ahorro un montón de tiempo a la hora de hacer cremas y purés. Además me permite cocinar al mismo tiempo otros platos al vapor. Las legumbres quedan estupendas y en verano hago unos helados de poder de fruta geniales. Además se limpia de forma fácil y no consume mucha luz."
-  },
-  {
-    name: "Carlos Rodriguez",
-    role: "Empresario",
-    avatar: "/placeholder.svg",
-    rating: 5,
-    text: "La plataforma web que desarrollaron para nuestra empresa superó todas nuestras expectativas. El diseño es moderno, funcional y realmente ayudó a aumentar nuestras ventas online."
-  },
-  {
-    name: "Ana García",
-    role: "Diseñadora",
-    avatar: "/placeholder.svg",
-    rating: 5,
-    text: "El equipo de HARDAL transformó nuestra idea en una aplicación móvil increíble. La experiencia de usuario es excepcional y el rendimiento es impecable."
-  }
-];
+interface Testimonial {
+  name: string;
+  role: string;
+  avatar: string;
+  rating: number;
+  text: string;
+  project_name?: string;
+}
 
 export default function LandingPage() {
   const [currentService, setCurrentService] = useState(0);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -246,7 +233,35 @@ export default function LandingPage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
+            {testimonialsLoading ? (
+              // Loading skeletons
+              [...Array(3)].map((_, index) => (
+                <Card key={index} className="animate-pulse">
+                  <CardHeader>
+                    <div className="flex items-center space-x-4">
+                      <div className="h-12 w-12 bg-muted rounded-full"></div>
+                      <div className="space-y-2">
+                        <div className="h-4 bg-muted rounded w-24"></div>
+                        <div className="h-3 bg-muted rounded w-16"></div>
+                        <div className="flex space-x-1">
+                          {[...Array(5)].map((_, i) => (
+                            <div key={i} className="h-4 w-4 bg-muted rounded"></div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <div className="h-3 bg-muted rounded"></div>
+                      <div className="h-3 bg-muted rounded"></div>
+                      <div className="h-3 bg-muted rounded w-3/4"></div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            ) : (
+              testimonials.map((testimonial, index) => (
               <Card key={index} className="relative overflow-hidden hover:shadow-2xl transition-all duration-500 animate-fade-in group" style={{ animationDelay: `${index * 0.2}s` }}>
                 <div className="absolute inset-0 bg-gradient-to-br from-vibrant-pink/10 to-vibrant-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <CardHeader className="relative">
@@ -259,7 +274,9 @@ export default function LandingPage() {
                     </Avatar>
                     <div>
                       <div className="font-semibold text-lg">{testimonial.name}</div>
-                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                      <div className="text-sm text-muted-foreground">
+                        {testimonial.project_name ? `${testimonial.role} - ${testimonial.project_name}` : testimonial.role}
+                      </div>
                       <div className="flex mt-1">
                         {[...Array(testimonial.rating)].map((_, i) => (
                           <Star key={i} className="h-4 w-4 fill-vibrant-orange text-vibrant-orange" />
@@ -272,8 +289,9 @@ export default function LandingPage() {
                 <CardContent className="relative">
                   <p className="text-muted-foreground leading-relaxed">{testimonial.text}</p>
                 </CardContent>
-              </Card>
-            ))}
+                </Card>
+              ))
+            )}
           </div>
         </div>
       </section>
