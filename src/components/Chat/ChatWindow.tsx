@@ -116,9 +116,11 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
       <CardHeader className="border-b bg-gray-50 py-3">
         <CardTitle className="flex items-center gap-3">
           <Avatar className="w-10 h-10">
-            {otherParticipants?.[0]?.user?.avatar_url && (
-              <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
-            )}
+            <AvatarImage 
+              src={otherParticipants?.[0]?.user?.avatar_url} 
+              alt="Avatar" 
+              className="object-cover"
+            />
             <AvatarFallback className="bg-gray-300 text-gray-700">
               {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
             </AvatarFallback>
@@ -151,9 +153,11 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                   {/* Avatar solo para mensajes recibidos */}
                   {!isOwn && (
                     <Avatar className="w-8 h-8 mr-2 mt-1">
-                      {message.sender?.avatar_url && (
-                        <AvatarImage src={message.sender.avatar_url} alt="Avatar" />
-                      )}
+                      <AvatarImage 
+                        src={message.sender?.avatar_url} 
+                        alt="Avatar" 
+                        className="object-cover"
+                      />
                       <AvatarFallback className="text-xs bg-gray-300 text-gray-700">
                         {message.sender?.first_name?.[0] || 'U'}
                       </AvatarFallback>
