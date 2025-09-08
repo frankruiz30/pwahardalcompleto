@@ -351,7 +351,7 @@ export default function LandingPage() {
                   <div className="flex items-center gap-4 mb-4">
                     <Avatar className="ring-2 ring-vibrant-blue/20 hover:ring-vibrant-blue transition-all duration-300">
                       <AvatarImage 
-                        src={testimonial.avatar !== "/placeholder.svg" ? testimonial.avatar : undefined} 
+                        src={testimonial.avatar} 
                         alt={testimonial.name}
                         className="object-cover"
                       />
