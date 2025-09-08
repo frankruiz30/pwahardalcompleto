@@ -84,12 +84,16 @@ export function AppSidebar() {
         {/* Header */}
         <div className="p-4 border-b">
           <div className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <span className="text-white font-bold text-lg">H</span>
+            <div className="h-8 w-8 rounded-lg overflow-hidden">
+              <img 
+                src="/lovable-uploads/78fcb3b3-d429-4ac0-9dfa-ed5e91ed430b.png" 
+                alt="HARDAL S.A." 
+                className="w-full h-full object-contain"
+              />
             </div>
             {!collapsed && (
               <div>
-                <span className="text-lg font-bold">HARDAL</span>
+                <span className="text-lg font-bold">HARDAL S.A.</span>
                 <p className="text-xs text-muted-foreground capitalize">
                   {profile?.role || 'Usuario'}
                 </p>

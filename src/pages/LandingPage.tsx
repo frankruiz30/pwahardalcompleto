@@ -170,10 +170,12 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-vibrant-blue to-vibrant-purple flex items-center justify-center animate-pulse-glow">
-              <span className="text-white font-bold text-lg">H</span>
-            </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-vibrant-blue to-vibrant-purple bg-clip-text text-transparent">HARDAL</span>
+            <img 
+              src="/lovable-uploads/78fcb3b3-d429-4ac0-9dfa-ed5e91ed430b.png" 
+              alt="HARDAL S.A." 
+              className="h-8 w-auto object-contain"
+            />
+            <span className="text-2xl font-bold bg-gradient-to-r from-vibrant-blue to-vibrant-purple bg-clip-text text-transparent">HARDAL S.A.</span>
           </div>
           
           <nav className="hidden md:flex items-center space-x-6">
@@ -411,9 +413,11 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">H</span>
-                </div>
+                <img 
+                  src="/lovable-uploads/78fcb3b3-d429-4ac0-9dfa-ed5e91ed430b.png" 
+                  alt="HARDAL S.A." 
+                  className="h-8 w-auto object-contain"
+                />
                 <span className="text-xl font-bold">HARDAL S.A.</span>
               </div>
               <p className="text-sm text-muted-foreground">
