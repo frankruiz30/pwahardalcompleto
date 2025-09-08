@@ -350,7 +350,11 @@ export default function LandingPage() {
                 <CardHeader className="relative">
                   <div className="flex items-center gap-4 mb-4">
                     <Avatar className="ring-2 ring-vibrant-blue/20 hover:ring-vibrant-blue transition-all duration-300">
-                      <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
+                      <AvatarImage 
+                        src={testimonial.avatar !== "/placeholder.svg" ? testimonial.avatar : undefined} 
+                        alt={testimonial.name}
+                        className="object-cover"
+                      />
                       <AvatarFallback className="bg-gradient-to-br from-vibrant-blue to-vibrant-purple text-white">
                         {testimonial.name.split(' ').map(n => n[0]).join('')}
                       </AvatarFallback>
