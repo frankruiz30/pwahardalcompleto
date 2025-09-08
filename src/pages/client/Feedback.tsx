@@ -50,7 +50,7 @@ export default function ClientFeedback() {
   const form = useForm<z.infer<typeof feedbackSchema>>({
     resolver: zodResolver(feedbackSchema),
     defaultValues: {
-      project_id: '',
+      project_id: 'general',
       rating: '',
       comment: '',
       is_public: false,
@@ -107,7 +107,7 @@ export default function ClientFeedback() {
         .from('feedback')
         .insert({
           client_id: profile?.id,
-          project_id: values.project_id || null,
+          project_id: values.project_id === 'general' ? null : values.project_id || null,
           rating: parseInt(values.rating),
           comment: values.comment,
           is_public: values.is_public,
@@ -196,7 +196,7 @@ export default function ClientFeedback() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="">Feedback general</SelectItem>
+                          <SelectItem value="general">Feedback general</SelectItem>
                           {projects.map((project) => (
                             <SelectItem key={project.id} value={project.id}>
                               {project.name}
