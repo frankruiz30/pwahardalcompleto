@@ -72,6 +72,7 @@ export type Database = {
       }
       feedback: {
         Row: {
+          admin_response: string | null
           client_id: string
           comment: string | null
           created_at: string
@@ -79,8 +80,10 @@ export type Database = {
           is_public: boolean | null
           project_id: string | null
           rating: number | null
+          responded_at: string | null
         }
         Insert: {
+          admin_response?: string | null
           client_id: string
           comment?: string | null
           created_at?: string
@@ -88,8 +91,10 @@ export type Database = {
           is_public?: boolean | null
           project_id?: string | null
           rating?: number | null
+          responded_at?: string | null
         }
         Update: {
+          admin_response?: string | null
           client_id?: string
           comment?: string | null
           created_at?: string
@@ -97,6 +102,7 @@ export type Database = {
           is_public?: boolean | null
           project_id?: string | null
           rating?: number | null
+          responded_at?: string | null
         }
         Relationships: [
           {

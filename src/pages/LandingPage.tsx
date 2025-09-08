@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { supabase } from '@/integrations/supabase/client';
 import { Link } from 'react-router-dom';
 import { 
   Globe, 
@@ -78,8 +79,90 @@ export default function LandingPage() {
     const interval = setInterval(() => {
       setCurrentService((prev) => (prev + 1) % services.length);
     }, 4000);
+    
+    fetchTestimonials();
+    
     return () => clearInterval(interval);
   }, []);
+
+  const fetchTestimonials = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('feedback')
+        .select(`
+          comment,
+          rating,
+          projects(name),
+          profiles(first_name, last_name, avatar_url)
+        `)
+        .eq('is_public', true)
+        .not('comment', 'is', null)
+        .order('rating', { ascending: false })
+        .limit(6);
+
+      if (error) throw error;
+
+      const formattedTestimonials: Testimonial[] = (data || []).map((item: any) => ({
+        name: item.profiles ? `${item.profiles.first_name || ''} ${item.profiles.last_name || ''}`.trim() || 'Cliente' : 'Cliente',
+        role: item.projects?.name ? 'Cliente' : 'Cliente General',
+        avatar: item.profiles?.avatar_url || "/placeholder.svg",
+        rating: item.rating || 5,
+        text: item.comment,
+        project_name: item.projects?.name
+      }));
+
+      // Add fallback testimonials if no real ones exist
+      if (formattedTestimonials.length === 0) {
+        const fallbackTestimonials: Testimonial[] = [
+          {
+            name: "María Pérez",
+            role: "Profesora",
+            avatar: "/placeholder.svg",
+            rating: 5,
+            text: "La plataforma web que desarrollaron para nuestra empresa superó todas nuestras expectativas. El diseño es moderno, funcional y realmente ayudó a aumentar nuestras ventas online."
+          },
+          {
+            name: "Carlos Rodriguez",
+            role: "Empresario",
+            avatar: "/placeholder.svg",
+            rating: 5,
+            text: "El equipo de HARDAL transformó nuestra idea en una aplicación móvil increíble. La experiencia de usuario es excepcional y el rendimiento es impecable."
+          },
+          {
+            name: "Ana García",
+            role: "Diseñadora",
+            avatar: "/placeholder.svg",
+            rating: 5,
+            text: "Excelente servicio de diseño 3D. Los renders quedaron perfectos y el tiempo de entrega fue increíble. Definitivamente recomendado."
+          }
+        ];
+        setTestimonials(fallbackTestimonials);
+      } else {
+        setTestimonials(formattedTestimonials);
+      }
+    } catch (error) {
+      console.error('Error fetching testimonials:', error);
+      // Set fallback testimonials on error
+      setTestimonials([
+        {
+          name: "María Pérez",
+          role: "Profesora",
+          avatar: "/placeholder.svg",
+          rating: 5,
+          text: "La plataforma web que desarrollaron para nuestra empresa superó todas nuestras expectativas. El diseño es moderno, funcional y realmente ayudó a aumentar nuestras ventas online."
+        },
+        {
+          name: "Carlos Rodriguez",
+          role: "Empresario", 
+          avatar: "/placeholder.svg",
+          rating: 5,
+          text: "El equipo de HARDAL transformó nuestra idea en una aplicación móvil increíble. La experiencia de usuario es excepcional y el rendimiento es impecable."
+        }
+      ]);
+    } finally {
+      setTestimonialsLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
