@@ -115,13 +115,13 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
       {/* Header estilo WhatsApp */}
       <CardHeader className="border-b bg-gray-50 py-3">
         <CardTitle className="flex items-center gap-3">
-          <Avatar className="w-10 h-10">
+          <Avatar className="w-10 h-10 ring-2 ring-green-200">
             <AvatarImage 
               src={otherParticipants?.[0]?.user?.avatar_url} 
-              alt="Avatar" 
+              alt={`${otherParticipants?.[0]?.user?.first_name || 'Usuario'} Avatar`}
               className="object-cover"
             />
-            <AvatarFallback className="bg-gray-300 text-gray-700">
+            <AvatarFallback className="bg-gradient-to-br from-green-500 to-blue-600 text-white font-medium">
               {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
             </AvatarFallback>
           </Avatar>
@@ -152,13 +152,13 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                 >
                   {/* Avatar solo para mensajes recibidos */}
                   {!isOwn && (
-                    <Avatar className="w-8 h-8 mr-2 mt-1">
+                    <Avatar className="w-8 h-8 mr-2 mt-1 ring-1 ring-gray-200">
                       <AvatarImage 
                         src={message.sender?.avatar_url} 
-                        alt="Avatar" 
+                        alt={`${message.sender?.first_name || 'Usuario'} Avatar`}
                         className="object-cover"
                       />
-                      <AvatarFallback className="text-xs bg-gray-300 text-gray-700">
+                      <AvatarFallback className="text-xs bg-gradient-to-br from-blue-500 to-purple-600 text-white font-medium">
                         {message.sender?.first_name?.[0] || 'U'}
                       </AvatarFallback>
                     </Avatar>

@@ -63,15 +63,17 @@ export function ConversationList({
                     `}
                   >
                      <div className="flex items-center gap-3">
-                       <div className="relative">
-                         <Avatar className="w-12 h-12">
-                           {otherParticipants?.[0]?.user?.avatar_url && (
-                             <AvatarImage src={otherParticipants[0].user.avatar_url} alt="Avatar" />
-                           )}
-                           <AvatarFallback className="bg-gray-300 text-gray-700 font-medium">
-                             {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
-                           </AvatarFallback>
-                         </Avatar>
+                        <div className="relative">
+                          <Avatar className="w-12 h-12 ring-2 ring-gray-200">
+                            <AvatarImage 
+                              src={otherParticipants?.[0]?.user?.avatar_url} 
+                              alt={`${otherParticipants?.[0]?.user?.first_name || 'Usuario'} Avatar`}
+                              className="object-cover"
+                            />
+                            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-medium">
+                              {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
+                            </AvatarFallback>
+                          </Avatar>
                          {/* Indicador de mensajes no leídos */}
                          <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
                            <span className="text-white text-xs font-bold">2</span>
