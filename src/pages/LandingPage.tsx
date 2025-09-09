@@ -93,7 +93,7 @@ export default function LandingPage() {
           comment,
           rating,
           projects(name),
-          profiles(first_name, last_name, avatar_url)
+          profiles!client_id(first_name, last_name, avatar_url)
         `)
         .eq('is_public', true)
         .not('comment', 'is', null)
