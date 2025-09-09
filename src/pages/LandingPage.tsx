@@ -197,33 +197,116 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-vibrant-blue/20 via-vibrant-purple/20 to-vibrant-orange/20 animate-gradient-shift" style={{backgroundSize: '400% 400%'}} />
+      <section className="relative py-20 md:py-32 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,hsl(var(--vibrant-blue)/0.3),transparent_50%)] animate-pulse" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,hsl(var(--vibrant-purple)/0.3),transparent_50%)] animate-pulse" style={{animationDelay: '1s'}} />
+        
         <div className="container relative">
-          <div className="max-w-4xl mx-auto text-center animate-fade-in">
-            <Badge variant="secondary" className="mb-4 animate-bounce-gentle bg-gradient-to-r from-vibrant-green to-vibrant-cyan text-white border-none">
-              🚀 Soluciones Digitales de Calidad
-            </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-vibrant-blue via-vibrant-purple to-vibrant-orange bg-clip-text text-transparent animate-gradient-shift" style={{backgroundSize: '300% 300%'}}>
-              Bienvenido a
-              <br />
-              HARDAL S.A.
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              La solución digital para optimizar tus proyectos. Accede a nuestros servicios de alta calidad y disfruta de una experiencia personalizada.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild className="animate-float bg-gradient-to-r from-vibrant-blue to-vibrant-purple hover:from-vibrant-purple hover:to-vibrant-pink">
-                <Link to="/auth">
-                  Explorar Servicios
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" className="border-vibrant-blue text-vibrant-blue hover:bg-vibrant-blue hover:text-white transition-all duration-300">
-                Ver Demo
-              </Button>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Content */}
+            <div className="text-left animate-fade-in">
+              <Badge className="mb-6 bg-gradient-to-r from-vibrant-blue to-vibrant-purple text-white border-none px-4 py-2">
+                ⭐ Soluciones Digitales de Calidad
+              </Badge>
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white leading-tight">
+                Bienvenido a
+                <br />
+                <span className="bg-gradient-to-r from-vibrant-blue to-vibrant-purple bg-clip-text text-transparent">
+                  HARDAL S.A.
+                </span>
+              </h1>
+              <p className="text-xl text-slate-300 mb-8 max-w-xl">
+                La solución digital para optimizar tus proyectos. Accede a nuestros servicios de alta calidad y disfruta de una experiencia personalizada. Regístrate o inicia sesión para explorar todo lo que tenemos para ti.
+              </p>
+              
+              {/* Stats */}
+              <div className="grid grid-cols-3 gap-6 mb-8">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-vibrant-blue mb-1">500+</div>
+                  <div className="text-sm text-slate-400">Proyectos</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-vibrant-purple mb-1">98%</div>
+                  <div className="text-sm text-slate-400">Satisfacción</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-vibrant-green mb-1">24/7</div>
+                  <div className="text-sm text-slate-400">Soporte</div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" asChild className="bg-gradient-to-r from-vibrant-blue to-vibrant-purple hover:from-vibrant-purple hover:to-vibrant-pink text-white">
+                  <Link to="/auth">
+                    Explorar Servicios
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-700 hover:text-white transition-all duration-300">
+                  Ver Demo
+                </Button>
+              </div>
+
+              {/* Customer satisfaction */}
+              <div className="flex items-center gap-4 mt-8">
+                <div className="flex -space-x-2">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-vibrant-blue to-vibrant-purple text-white flex items-center justify-center text-sm font-bold">1</div>
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-vibrant-purple to-vibrant-pink text-white flex items-center justify-center text-sm font-bold">2</div>
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-vibrant-green to-vibrant-cyan text-white flex items-center justify-center text-sm font-bold">3</div>
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-vibrant-orange to-accent text-white flex items-center justify-center text-sm font-bold">4</div>
+                </div>
+                <div>
+                  <div className="flex text-vibrant-orange mb-1">
+                    <Star className="h-4 w-4 fill-current" />
+                    <Star className="h-4 w-4 fill-current" />
+                    <Star className="h-4 w-4 fill-current" />
+                    <Star className="h-4 w-4 fill-current" />
+                    <Star className="h-4 w-4 fill-current" />
+                  </div>
+                  <div className="text-sm text-slate-400">Más de 1000 clientes satisfechos</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Services Preview */}
+            <div className="animate-fade-in" style={{animationDelay: '0.3s'}}>
+              <div className="relative">
+                {/* Online indicator */}
+                <div className="absolute top-4 right-4 z-10 bg-vibrant-green/20 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-2">
+                  <div className="w-2 h-2 bg-vibrant-green rounded-full animate-pulse"></div>
+                  <span className="text-sm text-vibrant-green font-medium">En línea</span>
+                </div>
+
+                <Card className="bg-slate-800/50 backdrop-blur-sm border-slate-700 hover:shadow-2xl transition-all duration-500">
+                  <CardHeader className="text-center">
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-vibrant-blue to-vibrant-purple flex items-center justify-center">
+                      <Box className="h-8 w-8 text-white" />
+                    </div>
+                    <CardTitle className="text-xl text-white mb-2">Servicios Profesionales</CardTitle>
+                    <CardDescription className="text-slate-300">
+                      Visualización de nuestros proyectos y soluciones digitales de alta calidad
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 gap-4 mb-6">
+                      <div className="text-center p-4 rounded-lg bg-slate-700/50">
+                        <Users className="h-6 w-6 text-vibrant-blue mx-auto mb-2" />
+                        <div className="text-lg font-bold text-white">50+</div>
+                        <div className="text-xs text-slate-400">Especialistas</div>
+                      </div>
+                      <div className="text-center p-4 rounded-lg bg-slate-700/50">
+                        <Trophy className="h-6 w-6 text-vibrant-purple mx-auto mb-2" />
+                        <div className="text-lg font-bold text-white">15+</div>
+                        <div className="text-xs text-slate-400">Años Exp.</div>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 rounded-lg bg-slate-700/50">
+                      <div className="text-2xl font-bold text-vibrant-orange mb-1">4.9★</div>
+                      <div className="text-xs text-slate-400">Calificación</div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         </div>
