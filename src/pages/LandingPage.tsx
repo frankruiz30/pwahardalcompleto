@@ -430,37 +430,42 @@ export default function LandingPage() {
               ))
             ) : (
               testimonials.map((testimonial, index) => (
-              <Card key={index} className="relative overflow-hidden hover:shadow-2xl transition-all duration-500 animate-fade-in group" style={{ animationDelay: `${index * 0.2}s` }}>
+              <Card key={index} className="relative overflow-hidden hover:shadow-2xl transition-all duration-500 animate-fade-in group p-6" style={{ animationDelay: `${index * 0.2}s` }}>
                 <div className="absolute inset-0 bg-gradient-to-br from-vibrant-pink/10 to-vibrant-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <CardHeader className="relative">
-                  <div className="flex items-center gap-4 mb-4">
-                    <Avatar className="ring-2 ring-vibrant-blue/20 hover:ring-vibrant-blue transition-all duration-300">
-                      <AvatarImage 
-                        src={testimonial.avatar} 
-                        alt={testimonial.name}
-                        className="object-cover"
-                      />
-                      <AvatarFallback className="bg-gradient-to-br from-vibrant-blue to-vibrant-purple text-white">
-                        {testimonial.name.split(' ').map(n => n[0]).join('')}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <div className="font-semibold text-lg">{testimonial.name}</div>
-                      <div className="text-sm text-muted-foreground">
-                        {testimonial.project_name ? `${testimonial.role} - ${testimonial.project_name}` : testimonial.role}
-                      </div>
-                      <div className="flex mt-1">
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <Star key={i} className="h-4 w-4 fill-vibrant-orange text-vibrant-orange" />
-                        ))}
-                      </div>
+                
+                {/* Rating stars at the top */}
+                <div className="flex mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="h-5 w-5 fill-vibrant-orange text-vibrant-orange" />
+                  ))}
+                </div>
+                
+                {/* Testimonial text */}
+                <div className="mb-6">
+                  <p className="text-muted-foreground leading-relaxed text-base">{testimonial.text}</p>
+                </div>
+                
+                {/* Client info at the bottom */}
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-10 w-10 ring-2 ring-vibrant-blue/20">
+                    <AvatarImage 
+                      src={testimonial.avatar} 
+                      alt={testimonial.name}
+                      className="object-cover"
+                    />
+                    <AvatarFallback className="bg-gradient-to-br from-vibrant-blue to-vibrant-purple text-white text-sm">
+                      {testimonial.name.split(' ').map(n => n[0]).join('')}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <div className="font-medium text-sm">{testimonial.name}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {testimonial.project_name ? `${testimonial.role} - ${testimonial.project_name}` : testimonial.role}
                     </div>
                   </div>
-                  <Quote className="absolute top-4 right-4 h-8 w-8 text-vibrant-purple/20" />
-                </CardHeader>
-                <CardContent className="relative">
-                  <p className="text-muted-foreground leading-relaxed">{testimonial.text}</p>
-                </CardContent>
+                </div>
+                
+                <Quote className="absolute top-4 right-4 h-6 w-6 text-vibrant-purple/20" />
                 </Card>
               ))
             )}
