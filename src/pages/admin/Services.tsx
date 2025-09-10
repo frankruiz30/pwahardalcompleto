@@ -8,9 +8,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Plus, Edit, Trash2, Package } from 'lucide-react';
+import { Plus, Edit, Trash2, Package, Image } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import ImageUpload from '@/components/ImageUpload';
 
 interface Service {
   id: string;
@@ -19,6 +20,7 @@ interface Service {
   price: number | null;
   category: string | null;
   is_active: boolean;
+  image_url: string | null;
   created_at: string;
 }
 
@@ -32,6 +34,7 @@ export default function AdminServices() {
     description: '',
     price: '',
     category: '',
+    image_url: '',
     is_active: true
   });
 
@@ -69,6 +72,7 @@ export default function AdminServices() {
         description: formData.description || null,
         price: formData.price ? parseFloat(formData.price) : null,
         category: formData.category || null,
+        image_url: formData.image_url || null,
         is_active: formData.is_active
       };
 
@@ -165,6 +169,7 @@ export default function AdminServices() {
       description: '',
       price: '',
       category: '',
+      image_url: '',
       is_active: true
     });
   };
@@ -176,6 +181,7 @@ export default function AdminServices() {
       description: service.description || '',
       price: service.price?.toString() || '',
       category: service.category || '',
+      image_url: service.image_url || '',
       is_active: service.is_active
     });
     setIsDialogOpen(true);
@@ -238,6 +244,12 @@ export default function AdminServices() {
                     placeholder="ej: Desarrollo Web, Diseño, Consultoría"
                   />
                 </div>
+                
+                <ImageUpload
+                  onImageUpload={(url) => setFormData({ ...formData, image_url: url })}
+                  currentImageUrl={formData.image_url}
+                />
+                
                 <div className="space-y-2">
                   <Label htmlFor="price">Precio</Label>
                   <Input
@@ -309,6 +321,7 @@ export default function AdminServices() {
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead>Imagen</TableHead>
                 <TableHead>Nombre</TableHead>
                 <TableHead>Categoría</TableHead>
                 <TableHead>Precio</TableHead>
@@ -320,6 +333,19 @@ export default function AdminServices() {
             <TableBody>
               {services.map((service) => (
                 <TableRow key={service.id}>
+                  <TableCell>
+                    {service.image_url ? (
+                      <img
+                        src={service.image_url}
+                        alt={service.name}
+                        className="w-12 h-12 object-cover rounded-md"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 bg-muted rounded-md flex items-center justify-center">
+                        <Image className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                    )}
+                  </TableCell>
                   <TableCell className="font-medium">{service.name}</TableCell>
                   <TableCell>{service.category || '-'}</TableCell>
                   <TableCell>
