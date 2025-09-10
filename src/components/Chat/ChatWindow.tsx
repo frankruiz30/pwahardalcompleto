@@ -121,7 +121,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
               alt={`${otherParticipants?.[0]?.user?.first_name || 'Usuario'} Avatar`}
               className="object-cover"
             />
-            <AvatarFallback className="bg-gradient-to-br from-green-500 to-blue-600 text-white font-medium">
+            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-blue-700 text-white font-medium">
               {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
             </AvatarFallback>
           </Avatar>
@@ -158,7 +158,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                         alt={`${message.sender?.first_name || 'Usuario'} Avatar`}
                         className="object-cover"
                       />
-                      <AvatarFallback className="text-xs bg-gradient-to-br from-blue-500 to-purple-600 text-white font-medium">
+                      <AvatarFallback className="text-xs bg-gradient-to-br from-blue-500 to-blue-700 text-white font-medium">
                         {message.sender?.first_name?.[0] || 'U'}
                       </AvatarFallback>
                     </Avatar>

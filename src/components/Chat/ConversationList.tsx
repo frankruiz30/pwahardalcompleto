@@ -70,7 +70,7 @@ export function ConversationList({
                               alt={`${otherParticipants?.[0]?.user?.first_name || 'Usuario'} Avatar`}
                               className="object-cover"
                             />
-                            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-medium">
+                            <AvatarFallback className="bg-gradient-to-br from-blue-500 to-blue-700 text-white font-medium">
                               {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
                             </AvatarFallback>
                           </Avatar>
