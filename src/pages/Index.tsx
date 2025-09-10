@@ -1,16 +1,24 @@
 import { useAuth } from '@/hooks/useAuth';
-import { Navigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import LandingPage from './LandingPage';
 
 const Index = () => {
   const { user, loading } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && user) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [user, loading, navigate]);
 
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center">Cargando...</div>;
   }
 
   if (user) {
-    return <Navigate to="/dashboard" replace />;
+    return <div className="min-h-screen flex items-center justify-center">Redirigiendo...</div>;
   }
 
   return <LandingPage />;
