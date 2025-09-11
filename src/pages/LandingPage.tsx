@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { supabase } from '@/integrations/supabase/client';
 import { Link } from 'react-router-dom';
+import ContactForm from '@/components/ContactForm';
 import { 
   Globe, 
   Smartphone, 
@@ -473,27 +474,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-vibrant-blue via-vibrant-purple to-vibrant-orange relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(255,255,255,0.1),transparent_50%)] animate-pulse" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.1),transparent_50%)] animate-pulse" style={{animationDelay: '1s'}} />
-        <div className="container text-center relative">
-          <div className="max-w-3xl mx-auto text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 animate-bounce-gentle">
-              Contáctanos
-            </h2>
-            <p className="text-xl mb-8 opacity-90">
-              Estamos aquí para ayudarte a hacer realidad tus proyectos. Envíanos un mensaje y te responderemos lo antes posible con una propuesta personalizada.
-            </p>
-            <Button size="lg" variant="secondary" asChild className="animate-pulse-glow bg-white text-vibrant-blue hover:bg-white/90 hover:scale-105 transition-all duration-300">
-              <Link to="/auth">
-                Enviar mensaje
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      {/* Contact Section */}
+      <ContactForm />
 
       {/* Footer */}
       <footer className="py-12 border-t">
