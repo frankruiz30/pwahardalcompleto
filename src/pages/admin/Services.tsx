@@ -209,7 +209,7 @@ export default function AdminServices() {
               Nuevo Servicio
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg">
+          <DialogContent className="max-w-md">
             <DialogHeader>
               <DialogTitle>{editingService ? 'Editar Servicio' : 'Nuevo Servicio'}</DialogTitle>
               <DialogDescription>
@@ -217,8 +217,8 @@ export default function AdminServices() {
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit}>
-              <div className="grid gap-4 py-4">
-                <div className="space-y-2">
+              <div className="grid gap-3 py-3">
+                <div className="space-y-1">
                   <Label htmlFor="name">Nombre del servicio</Label>
                   <Input
                     id="name"
@@ -227,21 +227,22 @@ export default function AdminServices() {
                     required
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1">
                   <Label htmlFor="description">Descripción</Label>
                   <Textarea
                     id="description"
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    className="min-h-[60px]"
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-1">
                   <Label htmlFor="category">Categoría</Label>
                   <Input
                     id="category"
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    placeholder="ej: Desarrollo Web, Diseño, Consultoría"
+                    placeholder="ej: Desarrollo Web, Diseño"
                   />
                 </div>
                 
@@ -250,7 +251,7 @@ export default function AdminServices() {
                   currentImageUrl={formData.image_url}
                 />
                 
-                <div className="space-y-2">
+                <div className="space-y-1">
                   <Label htmlFor="price">Precio</Label>
                   <Input
                     id="price"
