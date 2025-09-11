@@ -93,13 +93,13 @@ const ContactForm = () => {
               </div>
             </div>
 
-            {/* Interactive Map Placeholder */}
-            <div className="bg-muted rounded-lg h-64 flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-12 h-12 text-muted-foreground mx-auto mb-2" />
-                <p className="text-muted-foreground text-sm">Mapa interactivo</p>
-                <p className="text-xs text-muted-foreground">Ciudad, País</p>
-              </div>
+            {/* Interactive Map */}
+            <div className="rounded-lg h-64 overflow-hidden border">
+              <img 
+                src="/lovable-uploads/f8222361-9128-4b93-bdb8-7fc0240cce5c.png"
+                alt="Ubicación de HARDAL - Mapa interactivo"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
 
