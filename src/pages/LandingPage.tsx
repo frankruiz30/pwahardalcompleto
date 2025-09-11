@@ -17,7 +17,9 @@ import {
   Users,
   Trophy,
   Shield,
-  Quote
+  Quote,
+  Package,
+  Image as ImageIcon
 } from 'lucide-react';
 
 const services = [
@@ -71,10 +73,22 @@ interface Testimonial {
   project_name?: string;
 }
 
+interface DatabaseService {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number | null;
+  category: string | null;
+  image_url: string | null;
+  is_active: boolean;
+}
+
 export default function LandingPage() {
   const [currentService, setCurrentService] = useState(0);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [testimonialsLoading, setTestimonialsLoading] = useState(true);
+  const [databaseServices, setDatabaseServices] = useState<DatabaseService[]>([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -82,9 +96,28 @@ export default function LandingPage() {
     }, 4000);
     
     fetchTestimonials();
+    fetchDatabaseServices();
     
     return () => clearInterval(interval);
   }, []);
+
+  const fetchDatabaseServices = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('services')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(6);
+
+      if (error) throw error;
+      setDatabaseServices(data || []);
+    } catch (error) {
+      console.error('Error fetching services:', error);
+    } finally {
+      setServicesLoading(false);
+    }
+  };
 
   const fetchTestimonials = async () => {
     try {
@@ -383,6 +416,128 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Database Services Section */}
+      <section className="py-20 bg-gradient-to-br from-background to-muted/30">
+        <div className="container">
+          <div className="text-center mb-16 animate-fade-in">
+            <Badge className="mb-4 bg-gradient-to-r from-vibrant-orange to-vibrant-pink text-white border-none">
+              🚀 Servicios Actuales
+            </Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-vibrant-blue to-vibrant-purple bg-clip-text text-transparent">
+              Nuestros Servicios <span className="text-vibrant-orange">Disponibles</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Explora nuestros servicios actuales con precios transparentes y calidad garantizada
+            </p>
+          </div>
+
+          {servicesLoading ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, index) => (
+                <Card key={index} className="animate-pulse">
+                  <CardHeader>
+                    <div className="w-full h-48 bg-muted rounded-lg mb-4"></div>
+                    <div className="h-6 bg-muted rounded w-3/4 mb-2"></div>
+                    <div className="h-4 bg-muted rounded w-full"></div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-4 bg-muted rounded w-1/2 mb-2"></div>
+                    <div className="h-8 bg-muted rounded w-1/3"></div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : databaseServices.length > 0 ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {databaseServices.map((service, index) => (
+                <Card 
+                  key={service.id} 
+                  className="group hover:shadow-2xl transition-all duration-500 cursor-pointer animate-fade-in hover:scale-105 relative overflow-hidden"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-vibrant-blue/10 to-vibrant-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  
+                  <CardHeader className="relative p-0">
+                    {/* Service Image */}
+                    <div className="w-full h-48 overflow-hidden rounded-t-lg">
+                      {service.image_url ? (
+                        <img
+                          src={service.image_url}
+                          alt={service.name}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-vibrant-blue to-vibrant-purple flex items-center justify-center">
+                          <Package className="h-12 w-12 text-white" />
+                        </div>
+                      )}
+                    </div>
+                    
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Badge variant="secondary" className="text-xs">
+                          {service.category || 'Servicio'}
+                        </Badge>
+                        <Badge variant="outline" className="text-xs text-vibrant-green">
+                          Disponible
+                        </Badge>
+                      </div>
+                      
+                      <CardTitle className="text-xl group-hover:text-vibrant-blue transition-colors mb-2">
+                        {service.name}
+                      </CardTitle>
+                      
+                      <CardDescription className="group-hover:text-foreground transition-colors line-clamp-2">
+                        {service.description || 'Servicio profesional de alta calidad'}
+                      </CardDescription>
+                    </div>
+                  </CardHeader>
+                  
+                  <CardContent className="relative p-6 pt-0">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="h-4 w-4 fill-vibrant-orange text-vibrant-orange" />
+                        ))}
+                      </div>
+                      
+                      {service.price && (
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-vibrant-blue">
+                            ${service.price.toLocaleString()}
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            Precio base
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    
+                    <Button 
+                      className="w-full mt-4 bg-gradient-to-r from-vibrant-blue to-vibrant-purple hover:from-vibrant-purple hover:to-vibrant-pink transition-all duration-300"
+                      asChild
+                    >
+                      <Link to="/auth">
+                        Solicitar Cotización
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <Package className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+              <h3 className="text-xl font-semibold mb-2">No hay servicios disponibles</h3>
+              <p className="text-muted-foreground">
+                Próximamente agregaremos nuevos servicios para ti
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
