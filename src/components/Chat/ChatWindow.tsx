@@ -113,7 +113,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
   return (
     <Card className="flex-1 flex flex-col h-[600px] border-0 shadow-sm">
       {/* Header estilo WhatsApp */}
-      <CardHeader className="border-b bg-gray-50 py-3">
+      <CardHeader className="border-b bg-background py-3">
         <CardTitle className="flex items-center gap-3">
           <Avatar className="w-10 h-10 ring-2 ring-green-200">
             <AvatarImage 
@@ -126,21 +126,19 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
             </AvatarFallback>
           </Avatar>
           <div className="flex-1">
-            <h3 className="font-semibold text-gray-900">
+            <h3 className="font-semibold text-foreground">
               {conversation.title || 
                 otherParticipants?.map(p => 
                   `${p.user?.first_name || ''} ${p.user?.last_name || ''}`.trim()
                 ).join(', ') || 'Conversación'}
             </h3>
-            <p className="text-xs text-gray-500">en línea</p>
+            <p className="text-xs text-muted-foreground">en línea</p>
           </div>
         </CardTitle>
       </CardHeader>
 
       {/* Área de mensajes con fondo tipo WhatsApp */}
-      <CardContent className="flex-1 p-0 bg-gray-50" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f3f4f6' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='m0 40l40-40h-40v40zm40 0v-40h-40l40 40z'/%3E%3C/g%3E%3C/svg%3E")`
-      }}>
+      <CardContent className="flex-1 p-0 bg-muted/30">
         <ScrollArea className="h-full p-4" ref={scrollAreaRef}>
           <div className="space-y-3">
             {messages.map((message) => {
@@ -170,7 +168,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                       className={`relative px-3 py-2 rounded-lg shadow-sm ${
                         isOwn
                           ? 'bg-green-500 text-white rounded-br-sm'
-                          : 'bg-white text-gray-900 rounded-bl-sm border'
+                          : 'bg-background text-foreground rounded-bl-sm border'
                       }`}
                     >
                       {/* Flecha de la burbuja */}
@@ -178,7 +176,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                         <div className={`w-0 h-0 ${
                           isOwn 
                             ? 'border-l-[12px] border-l-green-500 border-t-[12px] border-t-transparent' 
-                            : 'border-r-[12px] border-r-white border-t-[12px] border-t-transparent'
+                            : 'border-r-[12px] border-r-background border-t-[12px] border-t-transparent'
                         }`}></div>
                       </div>
 
@@ -209,8 +207,8 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                       <p className="text-sm leading-relaxed">{message.content}</p>
 
                       {/* Hora y estado */}
-                      <div className={`flex items-center justify-end gap-1 mt-1 ${
-                        isOwn ? 'text-green-100' : 'text-gray-500'
+                       <div className={`flex items-center justify-end gap-1 mt-1 ${
+                        isOwn ? 'text-green-100' : 'text-muted-foreground'
                       }`}>
                         <span className="text-xs">
                           {new Date(message.created_at).toLocaleTimeString('es-ES', {
@@ -234,7 +232,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
       </CardContent>
 
       {/* Barra de escritura estilo WhatsApp */}
-      <CardFooter className="border-t bg-gray-50 p-3">
+      <CardFooter className="border-t bg-background p-3">
         <div className="space-y-2 w-full">
           {showEmojiPicker && (
             <EmojiPicker onEmojiSelect={handleEmojiSelect} />
@@ -262,7 +260,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
             <Button 
               variant="ghost" 
               size="icon" 
-              className="shrink-0 text-gray-600 hover:bg-gray-200 rounded-full"
+              className="shrink-0 text-muted-foreground hover:bg-muted rounded-full"
               onClick={() => setShowEmojiPicker(!showEmojiPicker)}
             >
               <Smile className="h-5 w-5" />
@@ -271,7 +269,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
             <Button 
               variant="ghost" 
               size="icon" 
-              className="shrink-0 text-gray-600 hover:bg-gray-200 rounded-full"
+              className="shrink-0 text-muted-foreground hover:bg-muted rounded-full"
               onClick={() => fileInputRef.current?.click()}
             >
               <Paperclip className="h-5 w-5" />
@@ -284,7 +282,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
                 disabled={loading}
-                className="min-h-[40px] max-h-[120px] resize-none rounded-full border-gray-300 px-4 py-2 pr-12 focus:border-green-500 focus:ring-green-500"
+                className="min-h-[40px] max-h-[120px] resize-none rounded-full border-border px-4 py-2 pr-12 focus:border-green-500 focus:ring-green-500"
                 rows={1}
               />
               
