@@ -68,13 +68,9 @@ export default function AuthPage() {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
-  }
+  const handleForgotPassword = () => {
+    navigate('/forgot-password');  // Redirigir a la página de restablecimiento de contraseña
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 p-4">
@@ -147,6 +143,14 @@ export default function AuthPage() {
                     )}
                   </Button>
                 </form>
+                <div className="text-center mt-2">
+                  <button
+                    onClick={handleForgotPassword}
+                    className="text-sm text-blue-500 hover:underline"
+                  >
+                    ¿Olvidaste tu contraseña?
+                  </button>
+                </div>
               </TabsContent>
               
               <TabsContent value="signup">
@@ -156,7 +160,7 @@ export default function AuthPage() {
                       <Label htmlFor="firstName">Nombre</Label>
                       <Input
                         id="firstName"
-                        placeholder="Juan"
+                        placeholder="Nombre"
                         value={formData.firstName}
                         onChange={(e) => handleChange('firstName', e.target.value)}
                         required
@@ -166,7 +170,7 @@ export default function AuthPage() {
                       <Label htmlFor="lastName">Apellido</Label>
                       <Input
                         id="lastName"
-                        placeholder="Pérez"
+                        placeholder="Apellido"
                         value={formData.lastName}
                         onChange={(e) => handleChange('lastName', e.target.value)}
                         required
@@ -174,9 +178,9 @@ export default function AuthPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email-signup">Email</Label>
+                    <Label htmlFor="signupEmail">Email</Label>
                     <Input
-                      id="email-signup"
+                      id="signupEmail"
                       type="email"
                       placeholder="tu@email.com"
                       value={formData.email}
@@ -185,9 +189,9 @@ export default function AuthPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="password-signup">Contraseña</Label>
+                    <Label htmlFor="signupPassword">Contraseña</Label>
                     <Input
-                      id="password-signup"
+                      id="signupPassword"
                       type="password"
                       placeholder="••••••••"
                       value={formData.password}
@@ -196,11 +200,8 @@ export default function AuthPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="role">Tipo de usuario</Label>
-                    <Select
-                      value={formData.role}
-                      onValueChange={(value: 'client' | 'employee') => handleChange('role', value)}
-                    >
+                    <Label htmlFor="role">Tipo de cuenta</Label>
+                    <Select value={formData.role} onValueChange={(value) => handleChange('role', value)}>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecciona tu rol" />
                       </SelectTrigger>
@@ -218,7 +219,7 @@ export default function AuthPage() {
                     {isLoading ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Registrando...
+                        Registrándose...
                       </>
                     ) : (
                       'Crear Cuenta'
@@ -227,18 +228,6 @@ export default function AuthPage() {
                 </form>
               </TabsContent>
             </Tabs>
-
-            {/* Admin Login Link */}
-            <div className="mt-6 pt-6 border-t text-center">
-              <p className="text-sm text-muted-foreground mb-2">
-                ¿Eres administrador?
-              </p>
-              <Button variant="outline" size="sm" asChild>
-                <Link to="/admin-login">
-                  Acceso Administrativo
-                </Link>
-              </Button>
-            </div>
           </CardContent>
         </Card>
       </div>

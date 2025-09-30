@@ -69,7 +69,7 @@ const ContactForm = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-foreground mb-1">Dirección</h3>
-                <p className="text-muted-foreground">Av. Principal 123, Ciudad</p>
+                <p className="text-muted-foreground">Av. Beijing y Simón López, Cochabamba</p>
               </div>
             </div>
 
@@ -79,7 +79,7 @@ const ContactForm = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                <p className="text-muted-foreground">info@hardal.com</p>
+                <p className="text-muted-foreground">corphardal@gmail.com</p>
               </div>
             </div>
 
@@ -89,7 +89,7 @@ const ContactForm = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-foreground mb-1">Teléfono</h3>
-                <p className="text-muted-foreground">+1 234 567 890</p>
+                <p className="text-muted-foreground">+591 62628130</p>
               </div>
             </div>
 

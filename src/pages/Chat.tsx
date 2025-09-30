@@ -13,7 +13,9 @@ export default function Chat() {
     loading,
     sendMessage,
     createConversation,
-    fetchMessages
+    fetchMessages,
+    unreadCounts,
+    markConversationAsRead
   } = useChat();
   
   const [showNewConversationDialog, setShowNewConversationDialog] = useState(false);
@@ -54,6 +56,7 @@ export default function Chat() {
           activeConversation={activeConversation}
           onSelectConversation={handleSelectConversation}
           onNewConversation={() => setShowNewConversationDialog(true)}
+          unreadCounts={unreadCounts}
         />
         
         <ChatWindow

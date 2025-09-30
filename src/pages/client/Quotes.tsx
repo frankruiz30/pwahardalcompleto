@@ -274,43 +274,44 @@ export default function ClientQuotes() {
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {quotes.map((quote) => (
-            <Card key={quote.id} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Star className="h-4 w-4" />
-                    {quote.services.name}
-                  </CardTitle>
-                  <Badge className={getStatusColor(quote.status)}>
-                    {quote.status === 'approved' && 'Aprobada'}
-                    {quote.status === 'pending' && 'Pendiente'}
-                    {quote.status === 'rejected' && 'Rechazada'}
-                    {!['approved', 'pending', 'rejected'].includes(quote.status) && quote.status}
-                  </Badge>
-                </div>
-                <CardDescription>
-                  {quote.services.category}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-medium text-lg">
-                    {formatCurrency(quote.total_amount)}
-                  </span>
-                </div>
-                
-                <p className="text-sm text-muted-foreground line-clamp-3">
-                  {quote.description}
-                </p>
-                
-                <p className="text-xs text-muted-foreground">
-                  Solicitada el {formatDate(quote.created_at)}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+{quotes.map((quote) => (
+  <Card key={quote.id} className="hover:shadow-lg transition-shadow">
+    <CardHeader>
+      <div className="flex items-center justify-between">
+        <CardTitle className="text-lg flex items-center gap-2">
+          <Star className="h-4 w-4" />
+          {quote.services ? quote.services.name : "Servicio no disponible"}
+        </CardTitle>
+        <Badge className={getStatusColor(quote.status)}>
+          {quote.status === 'approved' && 'Aprobada'}
+          {quote.status === 'pending' && 'Pendiente'}
+          {quote.status === 'rejected' && 'Rechazada'}
+          {!['approved', 'pending', 'rejected'].includes(quote.status) && quote.status}
+        </Badge>
+      </div>
+      <CardDescription>
+        {quote.services ? quote.services.category : "Sin categoría"}
+      </CardDescription>
+    </CardHeader>
+    <CardContent className="space-y-4">
+      <div className="flex items-center gap-2">
+        <DollarSign className="h-4 w-4 text-muted-foreground" />
+        <span className="font-medium text-lg">
+          {formatCurrency(quote.total_amount)}
+        </span>
+      </div>
+      
+      <p className="text-sm text-muted-foreground line-clamp-3">
+        {quote.description}
+      </p>
+      
+      <p className="text-xs text-muted-foreground">
+        Solicitada el {formatDate(quote.created_at)}
+      </p>
+    </CardContent>
+  </Card>
+))}
+
         </div>
       )}
     </div>

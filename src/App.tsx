@@ -27,6 +27,9 @@ import Profile from "./pages/Profile";
 import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
 
+import ForgotPassword from './pages/ForgotPassword';  // Importa el nuevo componente
+
+import ResetPassword from './pages/ResetPassword'; // Importa el componente
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -41,6 +44,8 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/admin-login" element={<AdminLoginPage />} />
+              <Route path="/reset-password/:token" element={<ResetPassword />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/dashboard" element={
                 <ProtectedRoute>
                   <DashboardLayout>

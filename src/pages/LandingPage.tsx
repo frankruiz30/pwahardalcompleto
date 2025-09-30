@@ -7,6 +7,8 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { supabase } from '@/integrations/supabase/client';
 import { Link } from 'react-router-dom';
 import ContactForm from '@/components/ContactForm';
+import { useTestimonials } from "@/hooks/useTestimonials";
+
 import { 
   Globe, 
   Smartphone, 
@@ -85,22 +87,28 @@ interface DatabaseService {
 
 export default function LandingPage() {
   const [currentService, setCurrentService] = useState(0);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [testimonialsLoading, setTestimonialsLoading] = useState(true);
   const [databaseServices, setDatabaseServices] = useState<DatabaseService[]>([]);
   const [servicesLoading, setServicesLoading] = useState(true);
+
+  // ✅ Usamos el hook de testimonios
+  const { testimonials, loading: testimonialsLoading } = useTestimonials();
+  
+  
+  console.table(testimonials); // ✅ muestra columnas name, role, avatar, etc.
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentService((prev) => (prev + 1) % services.length);
     }, 4000);
     
-    fetchTestimonials();
     fetchDatabaseServices();
     
     return () => clearInterval(interval);
   }, []);
 
+    // =======================
+  // Traer servicios desde DB
+  // =======================
   const fetchDatabaseServices = async () => {
     try {
       const { data, error } = await supabase
@@ -118,86 +126,6 @@ export default function LandingPage() {
       setServicesLoading(false);
     }
   };
-
-  const fetchTestimonials = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('feedback')
-        .select(`
-          comment,
-          rating,
-          projects(name),
-          profiles!client_id(first_name, last_name, avatar_url)
-        `)
-        .eq('is_public', true)
-        .not('comment', 'is', null)
-        .order('rating', { ascending: false })
-        .limit(6);
-
-      if (error) throw error;
-
-      const formattedTestimonials: Testimonial[] = (data || []).map((item: any) => ({
-        name: item.profiles ? `${item.profiles.first_name || ''} ${item.profiles.last_name || ''}`.trim() || 'Cliente' : 'Cliente',
-        role: item.projects?.name ? 'Cliente' : 'Cliente General',
-        avatar: item.profiles?.avatar_url || "/placeholder.svg",
-        rating: item.rating || 5,
-        text: item.comment,
-        project_name: item.projects?.name
-      }));
-
-      // Add fallback testimonials if no real ones exist
-      if (formattedTestimonials.length === 0) {
-        const fallbackTestimonials: Testimonial[] = [
-          {
-            name: "María Pérez",
-            role: "Profesora",
-            avatar: "/placeholder.svg",
-            rating: 5,
-            text: "La plataforma web que desarrollaron para nuestra empresa superó todas nuestras expectativas. El diseño es moderno, funcional y realmente ayudó a aumentar nuestras ventas online."
-          },
-          {
-            name: "Carlos Rodriguez",
-            role: "Empresario",
-            avatar: "/placeholder.svg",
-            rating: 5,
-            text: "El equipo de HARDAL transformó nuestra idea en una aplicación móvil increíble. La experiencia de usuario es excepcional y el rendimiento es impecable."
-          },
-          {
-            name: "Ana García",
-            role: "Diseñadora",
-            avatar: "/placeholder.svg",
-            rating: 5,
-            text: "Excelente servicio de diseño 3D. Los renders quedaron perfectos y el tiempo de entrega fue increíble. Definitivamente recomendado."
-          }
-        ];
-        setTestimonials(fallbackTestimonials);
-      } else {
-        setTestimonials(formattedTestimonials);
-      }
-    } catch (error) {
-      console.error('Error fetching testimonials:', error);
-      // Set fallback testimonials on error
-      setTestimonials([
-        {
-          name: "María Pérez",
-          role: "Profesora",
-          avatar: "/placeholder.svg",
-          rating: 5,
-          text: "La plataforma web que desarrollaron para nuestra empresa superó todas nuestras expectativas. El diseño es moderno, funcional y realmente ayudó a aumentar nuestras ventas online."
-        },
-        {
-          name: "Carlos Rodriguez",
-          role: "Empresario", 
-          avatar: "/placeholder.svg",
-          rating: 5,
-          text: "El equipo de HARDAL transformó nuestra idea en una aplicación móvil increíble. La experiencia de usuario es excepcional y el rendimiento es impecable."
-        }
-      ]);
-    } finally {
-      setTestimonialsLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -507,7 +435,7 @@ export default function LandingPage() {
                       {service.price && (
                         <div className="text-right">
                           <div className="text-2xl font-bold text-vibrant-blue">
-                            ${service.price.toLocaleString()}
+                            {new Intl.NumberFormat('es-BO', { style: 'currency', currency: 'BOB' }).format(service.price)}
                           </div>
                           <div className="text-xs text-muted-foreground">
                             Precio base
@@ -543,7 +471,7 @@ export default function LandingPage() {
 
       {/* Testimonials Section */}
       <section id="testimonials" className="py-20 bg-gradient-to-br from-background to-muted/30">
-        <div className="container">
+         <div className="container">
           <div className="text-center mb-16 animate-fade-in">
             <Badge className="mb-4 bg-gradient-to-r from-vibrant-pink to-vibrant-purple text-white border-none">
               💬 Testimonios
@@ -558,7 +486,6 @@ export default function LandingPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {testimonialsLoading ? (
-              // Loading skeletons
               [...Array(3)].map((_, index) => (
                 <Card key={index} className="animate-pulse">
                   <CardHeader>
@@ -586,47 +513,53 @@ export default function LandingPage() {
               ))
             ) : (
               testimonials.map((testimonial, index) => (
-              <Card key={index} className="relative overflow-hidden hover:shadow-2xl transition-all duration-500 animate-fade-in group p-6" style={{ animationDelay: `${index * 0.2}s` }}>
-                <div className="absolute inset-0 bg-gradient-to-br from-vibrant-pink/10 to-vibrant-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
-                {/* Rating stars at the top */}
-                <div className="flex mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-vibrant-orange text-vibrant-orange" />
-                  ))}
-                </div>
-                
-                {/* Testimonial text */}
-                <div className="mb-6">
-                  <p className="text-muted-foreground leading-relaxed text-base">{testimonial.text}</p>
-                </div>
-                
-                {/* Client info at the bottom */}
-                <div className="flex items-center gap-3">
-                  <Avatar className="h-10 w-10 ring-2 ring-vibrant-blue/20">
-                    <AvatarImage 
-                      src={testimonial.avatar} 
-                      alt={testimonial.name}
-                      className="object-cover"
-                    />
-                    <AvatarFallback className="bg-gradient-to-br from-vibrant-blue to-vibrant-purple text-white text-sm">
-                      {testimonial.name.split(' ').map(n => n[0]).join('')}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <div className="font-medium text-sm">{testimonial.name}</div>
-                    <div className="text-xs text-muted-foreground">
-                      {testimonial.project_name ? `${testimonial.role} - ${testimonial.project_name}` : testimonial.role}
+                <Card
+                  key={index}
+                  className="relative overflow-hidden hover:shadow-2xl hover:scale-105 cursor-pointer transition-all duration-500 animate-fade-in group p-6"
+                  style={{ animationDelay: `${index * 0.2}s` }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-vibrant-pink/10 to-vibrant-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                  {/* Estrellas */}
+                  <div className="flex mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-vibrant-orange text-vibrant-orange" />
+                    ))}
+                  </div>
+
+                  {/* Texto */}
+                  <div className="mb-6">
+                    <p className="text-muted-foreground leading-relaxed text-base">
+                      {testimonial.text}
+                    </p>
+                  </div>
+
+                  {/* Cliente */}
+                  <div className="flex items-center gap-3">
+                    <Avatar className="h-12 w-12 ring-2 ring-vibrant-blue/20">
+                     <AvatarImage src={testimonial.avatar} alt={testimonial.name || 'Cliente'} />
+                      <AvatarFallback className="bg-gradient-to-br from-vibrant-blue to-vibrant-purple text-white text-sm">
+                        {(testimonial.name?.trim() || 'Cliente').split(' ').map((n) => n[0]).join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <div className="font-medium text-sm">{testimonial.name?.trim() || 'Cliente'}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {testimonial.project_name
+                          ? `${testimonial.role} - ${testimonial.project_name}`
+                          : testimonial.role}
+                      </div>
                     </div>
                   </div>
-                </div>
-                
-                <Quote className="absolute top-4 right-4 h-6 w-6 text-vibrant-purple/20" />
+
+                  <Quote className="absolute top-4 right-4 h-6 w-6 text-vibrant-purple/20" />
                 </Card>
-              ))
-            )}
-          </div>
+            )
+          )
+          )  
+        }
         </div>
+      </div>
       </section>
 
       {/* Contact Section */}

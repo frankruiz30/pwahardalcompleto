@@ -33,6 +33,16 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+
+
+  
+  const getPublicAvatarUrl = (raw?: string | null) => {
+    if (!raw) return undefined;
+    return /^https?:\/\//i.test(raw)
+      ? raw
+      : supabase.storage.from('avatars').getPublicUrl(raw).data.publicUrl;
+  };
+
   const handleSendMessage = () => {
     if (newMessage.trim() && conversation) {
       onSendMessage(newMessage.trim());
@@ -109,6 +119,16 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
   }
 
   const otherParticipants = conversation.participants?.filter(p => p.user_id !== profile?.id);
+  const peer = otherParticipants?.[0];
+  const peerFromMessages = messages.find(m => m.sender_id !== profile?.id)?.sender;
+  const peerUser = peer?.user;
+  const senderUser = peerFromMessages;
+  const displayName = (peerUser?.first_name || peerUser?.last_name)
+    ? `${peerUser?.first_name || ''} ${peerUser?.last_name || ''}`.trim()
+    : (senderUser ? `${senderUser.first_name || ''} ${senderUser.last_name || ''}`.trim() : undefined);
+  const displayAvatarUrl =
+    getPublicAvatarUrl(peerUser?.avatar_url) ||
+    getPublicAvatarUrl(senderUser?.avatar_url);
 
   return (
     <Card className="flex-1 flex flex-col h-[600px] border-0 shadow-sm">
@@ -117,17 +137,17 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
         <CardTitle className="flex items-center gap-3">
           <Avatar className="w-10 h-10 ring-2 ring-green-200">
             <AvatarImage 
-              src={otherParticipants?.[0]?.user?.avatar_url} 
-              alt={`${otherParticipants?.[0]?.user?.first_name || 'Usuario'} Avatar`}
+              src={displayAvatarUrl} 
+              alt={`${displayName || 'Usuario'} Avatar`}
               className="object-cover"
             />
             <AvatarFallback className="bg-gradient-to-br from-blue-500 to-blue-700 text-white font-medium">
-              {otherParticipants?.[0]?.user?.first_name?.[0] || 'U'}
+              {(displayName || 'Usuario').charAt(0)}
             </AvatarFallback>
           </Avatar>
           <div className="flex-1">
             <h3 className="font-semibold text-foreground">
-              {conversation.title || 
+              {conversation.title || displayName ||
                 otherParticipants?.map(p => 
                   `${p.user?.first_name || ''} ${p.user?.last_name || ''}`.trim()
                 ).join(', ') || 'Conversación'}
@@ -152,7 +172,7 @@ export function ChatWindow({ conversation, messages, onSendMessage, loading }: C
                   {!isOwn && (
                     <Avatar className="w-8 h-8 mr-2 mt-1 ring-1 ring-gray-200">
                       <AvatarImage 
-                        src={message.sender?.avatar_url} 
+                        src={getPublicAvatarUrl(message.sender?.avatar_url)} 
                         alt={`${message.sender?.first_name || 'Usuario'} Avatar`}
                         className="object-cover"
                       />

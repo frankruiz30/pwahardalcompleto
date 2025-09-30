@@ -47,6 +47,7 @@ export function useChat() {
   const [activeConversation, setActiveConversation] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
+  const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({});
 
   // Fetch conversations
   const fetchConversations = useCallback(async () => {
@@ -73,24 +74,29 @@ export function useChat() {
       const conversationIds = conversationsData?.map(c => c.id) || [];
       const { data: allParticipants } = await supabase
         .from('conversation_participants')
-        .select(`
-          *,
-          profiles (
-            first_name,
-            last_name,
-            avatar_url
-          )
-        `)
+        .select('*')
         .in('conversation_id', conversationIds);
 
-      // Group participants by conversation
-      const participantsByConv = allParticipants?.reduce((acc, p) => {
+      // Fetch participant profiles explicitly (avoids relying on implicit FK joins)
+      const userIds = Array.from(new Set((allParticipants || []).map(p => p.user_id)));
+      const { data: participantProfiles } = await supabase
+        .from('profiles')
+        .select('id, first_name, last_name, avatar_url')
+        .in('id', userIds);
+
+      const profilesMap = (participantProfiles || []).reduce((acc, prof) => {
+        acc[prof.id] = prof;
+        return acc;
+      }, {} as Record<string, any>);
+
+      // Group participants by conversation with attached profile
+      const participantsByConv = allParticipants?.reduce((acc: Record<string, any[]>, p: any) => {
         if (!acc[p.conversation_id]) acc[p.conversation_id] = [];
         acc[p.conversation_id].push({
           id: p.id,
           user_id: p.user_id,
           role: p.role,
-          user: p.profiles
+          user: profilesMap[p.user_id]
         });
         return acc;
       }, {} as Record<string, any[]>) || {};
@@ -101,6 +107,14 @@ export function useChat() {
       })) || [];
 
       setConversations(formattedConversations);
+      // Initialize unread counts for new conversations
+      setUnreadCounts(prev => {
+        const next = { ...prev };
+        conversationIds.forEach((id) => {
+          if (next[id] === undefined) next[id] = 0;
+        });
+        return next;
+      });
     } catch (error) {
       console.error('Error fetching conversations:', error);
       toast({
@@ -247,6 +261,32 @@ export function useChat() {
     }
   }, [profile]);
 
+  const markConversationAsRead = useCallback(async (conversationId: string) => {
+    if (!profile) return;
+    try {
+      const { data: msgs } = await supabase
+        .from('messages')
+        .select('id, sender_id')
+        .eq('conversation_id', conversationId);
+
+      const toRead = (msgs || [])
+        .filter((m: any) => m.sender_id !== profile.id)
+        .map((m: any) => ({
+          message_id: m.id,
+          user_id: profile.id,
+          status: 'read'
+        }));
+
+      if (toRead.length) {
+        await supabase.from('message_status').upsert(toRead);
+      }
+    } catch (error) {
+      console.error('Error marking conversation as read:', error);
+    } finally {
+      setUnreadCounts(prev => ({ ...prev, [conversationId]: 0 }));
+    }
+  }, [profile]);
+
   // Set up real-time subscriptions
   useEffect(() => {
     if (!profile) return;
@@ -279,6 +319,17 @@ export function useChat() {
 
           if (newMessage.conversation_id === activeConversation) {
             setMessages(prev => [...prev, formattedMessage]);
+            if (newMessage.sender_id !== profile.id) {
+              // Mark as read immediately for active conversation
+              markAsRead(newMessage.id);
+            }
+          } else {
+            if (newMessage.sender_id !== profile.id) {
+              setUnreadCounts(prev => ({
+                ...prev,
+                [newMessage.conversation_id]: (prev[newMessage.conversation_id] || 0) + 1
+              }));
+            }
           }
           
           // Show notification for new messages from others
@@ -319,6 +370,13 @@ export function useChat() {
     fetchConversations();
   }, [fetchConversations]);
 
+  // Mark active conversation as read on change
+  useEffect(() => {
+    if (activeConversation) {
+      markConversationAsRead(activeConversation);
+    }
+  }, [activeConversation, markConversationAsRead]);
+
   return {
     conversations,
     activeConversation,
@@ -329,6 +387,8 @@ export function useChat() {
     createConversation,
     fetchMessages,
     markAsRead,
-    fetchConversations
+    fetchConversations,
+    unreadCounts,
+    markConversationAsRead
   };
 }
